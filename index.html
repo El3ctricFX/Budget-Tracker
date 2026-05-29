@@ -2,29 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sleek Budget Tracker - Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sleek Budget Tracker – with Money Counter</title>
 
     <!-- Custom Neon Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111116'/><circle cx='50' cy='50' r='30' stroke='%2300f3ff' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='15' fill='%23ff00e6'/></svg>">
 
-    <!-- Embed & Social Media Metadata -->
     <meta name="theme-color" content="#00f3ff">
-    <meta name="description" content="An advanced, glass-morphic personal finance dashboard with local storage, dynamic categories, and developer tools.">
-    
-    <!-- Open Graph (Discord, Facebook, etc.) -->
-    <meta property="og:title" content="Sleek Budget Tracker - Pro">
-    <meta property="og:description" content="An advanced, glass-morphic personal finance dashboard.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://your-website.com/">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop">
-    <meta property="og:site_name" content="Budget Tracker Pro">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sleek Budget Tracker - Pro">
-    <meta name="twitter:description" content="An advanced, glass-morphic personal finance dashboard.">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop">
+    <meta name="description" content="Personal finance – flat list, manual groups, and a built‑in money counter.">
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
@@ -85,7 +70,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Top Controls */
         .data-controls {
             display: flex;
             gap: 0.5rem;
@@ -101,7 +85,7 @@
             cursor: pointer;
             font-size: 0.85rem;
             transition: all 0.3s ease;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
         }
@@ -111,7 +95,13 @@
             border-color: var(--teal);
         }
 
-        /* Sleek Cards */
+        .file-input-label {
+            cursor: pointer;
+        }
+        input[type="file"] {
+            display: none;
+        }
+
         .card {
             background-color: var(--surface);
             border-radius: var(--radius);
@@ -120,7 +110,6 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Total Balance Showcase */
         .balance-showcase {
             background: linear-gradient(145deg, rgba(17, 17, 22, 0.9), rgba(26, 26, 36, 0.9));
             backdrop-filter: blur(10px);
@@ -147,11 +136,10 @@
         .balance-amount {
             font-size: 4.5rem;
             font-weight: 800;
-            transition: color 0.3s ease, text-shadow 0.3s ease;
+            transition: color 0.3s ease;
             letter-spacing: -2px;
         }
 
-        /* Inputs & Forms */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -176,7 +164,6 @@
             box-shadow: var(--glow-teal);
         }
 
-        /* Color-coded Buttons */
         button {
             padding: 0.8rem 1.5rem;
             border-radius: 12px;
@@ -191,13 +178,11 @@
         .btn-add {
             background: linear-gradient(135deg, var(--teal), var(--blue));
             box-shadow: var(--glow-teal);
-            grid-column: 1 / -1;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
         }
-
         .btn-add:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(0, 243, 255, 0.5); }
 
         .btn-action {
@@ -208,15 +193,12 @@
             justify-content: center;
             gap: 0.5rem;
         }
-        
         .btn-action:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(255, 0, 230, 0.5); }
 
-        /* Dynamic Colors */
         .val-positive { color: var(--green); text-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
         .val-negative { color: var(--red); text-shadow: 0 0 15px rgba(255, 0, 85, 0.4); }
         .val-neutral { color: var(--text-main); }
 
-        /* Inline Sections */
         .collapsible-section {
             display: none;
             animation: fadeIn 0.3s ease;
@@ -227,14 +209,12 @@
         .collapsible-section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Category Manager */
         .category-list {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
             margin-bottom: 1rem;
         }
-
         .category-tag {
             background: rgba(61, 90, 254, 0.15);
             border: 1px solid var(--blue);
@@ -248,7 +228,243 @@
         .category-tag span { cursor: pointer; color: var(--pink); font-weight: bold; }
         .category-input-group { display: flex; gap: 0.5rem; }
 
-        /* Custom Modal (JSON & Calculator) */
+        /* Group container (dropdown) - for manual groups only */
+        .group-wrapper {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            margin-bottom: 0.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        details.group-details > summary {
+            list-style: none;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--surface-light);
+            border-radius: var(--radius);
+        }
+        details.group-details > summary::-webkit-details-marker { display: none; }
+        details.group-details[open] > summary {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .group-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .group-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .group-cat {
+            background: rgba(61, 90, 254, 0.2);
+            color: var(--teal);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        .group-date {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        .group-total {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-right: 0.8rem;
+        }
+        .group-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .group-actions button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.2rem;
+            border-radius: 6px;
+        }
+        .group-actions button:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--teal);
+        }
+        .item-list {
+            padding: 0.8rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .subitem-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .subitem-name {
+            font-size: 0.85rem;
+        }
+        .subitem-amount {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .subitem-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .subitem-actions button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 0.2rem;
+            border-radius: 4px;
+        }
+        .add-subitem {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .add-subitem input {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.4rem 0.7rem;
+            font-size: 0.8rem;
+            border-radius: 10px;
+            flex: 1;
+        }
+        .add-subitem button {
+            background: var(--teal);
+            color: #050508;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        /* Single transaction row */
+        .single-transaction {
+            background-color: var(--surface);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.2s;
+        }
+        .single-transaction:hover {
+            background-color: var(--surface-light);
+            border-color: rgba(0, 243, 255, 0.2);
+        }
+        .single-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .single-title {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .single-badge {
+            background: rgba(0, 243, 255, 0.12);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--teal);
+        }
+        .single-date {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .single-amount {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .item-actions {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .action-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem;
+            border-radius: 6px;
+        }
+        .action-icon:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--teal);
+        }
+
+        .list-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        select#sortMode {
+            width: auto;
+            background-color: var(--surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+
+        .form-btn-row {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .group-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface-light);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+        .group-toggle input {
+            width: auto;
+            margin: 0;
+            transform: scale(1);
+            vertical-align: middle;
+        }
+        .group-toggle label {
+            cursor: pointer;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .btn-cancel-edit {
+            display: none;
+            border-color: rgba(255, 0, 85, 0.35) !important;
+            color: var(--red) !important;
+            white-space: nowrap;
+        }
+
+        /* Modal styles (shared) */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -258,170 +474,139 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            opacity: 0; pointer-events: none;
+            opacity: 0;
+            pointer-events: none;
             transition: opacity 0.3s ease;
         }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
-
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
         .modal-content {
             background: linear-gradient(145deg, rgba(17,17,22,0.95), rgba(26,26,36,0.95));
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 24px;
-            padding: 2.5rem;
+            padding: 1.8rem;
             width: 90%;
             max-width: 800px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.8), var(--glow-pink);
             position: relative;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
+            max-height: 85vh;
+            overflow-y: auto;
         }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-
         .modal-close {
             position: absolute;
-            top: 1.5rem; right: 1.5rem;
+            top: 1rem; right: 1rem;
             background: rgba(255,255,255,0.05);
             border: none;
             color: var(--text-muted);
-            width: 35px; height: 35px;
+            width: 32px; height: 32px;
             border-radius: 50%;
-            font-size: 1.2rem;
             cursor: pointer;
-            display: flex; justify-content: center; align-items: center;
-            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
         }
-        .modal-close:hover { background: rgba(255,0,230,0.2); color: var(--pink); }
+        .modal-close:hover {
+            background: rgba(255,0,230,0.2);
+            color: var(--pink);
+        }
 
-        .modal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+        /* Money counter specific */
+        .money-counter-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
             margin-top: 1rem;
         }
-
-        /* Modal Sub-components */
-        textarea#jsonConsole {
-            height: 280px;
-            font-family: monospace;
-            resize: none;
+        .counter-section {
+            background: var(--surface-light);
+            border-radius: var(--radius);
+            padding: 1rem;
+        }
+        .counter-section h3 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--teal);
+        }
+        .counter-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .counter-table th, .counter-table td {
+            padding: 0.6rem 0.4rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .counter-table th {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .counter-table td {
+            font-size: 0.85rem;
+        }
+        .counter-table input {
+            width: 90px;
             background: rgba(0,0,0,0.4);
-            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.3rem 0.5rem;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+        .counter-total-row {
+            margin-top: 1rem;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .money-summary {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-top: 0.5rem;
+            text-align: center;
         }
 
+        textarea#jsonConsole {
+            width: 100%;
+            height: 250px;
+            font-family: monospace;
+            background: rgba(0,0,0,0.5);
+            margin: 1rem 0;
+            border-radius: 12px;
+            padding: 0.8rem;
+        }
         .calculator {
             background: var(--surface-light);
-            padding: 1.5rem;
+            padding: 1rem;
             border-radius: var(--radius);
-            border: 1px solid rgba(255,255,255,0.05);
-            display: flex; flex-direction: column; gap: 1rem;
         }
-
         #calcDisplay {
             font-size: 1.8rem;
             text-align: right;
-            padding: 1rem;
+            padding: 0.8rem;
             background: rgba(0,0,0,0.4);
             border: none;
-            letter-spacing: 2px;
-            font-weight: 800;
+            margin-bottom: 1rem;
         }
-
         .calc-keys {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 0.6rem;
         }
-
         .calc-keys button {
             background: rgba(255,255,255,0.05);
-            padding: 1rem 0;
-            font-size: 1.2rem;
-            border-radius: 10px;
+            padding: 0.8rem;
+            font-size: 1.1rem;
         }
         .calc-keys button:hover { background: rgba(255,255,255,0.1); }
-        .calc-keys .op { color: var(--teal); background: rgba(0, 243, 255, 0.1); }
-        .calc-keys .op:hover { background: rgba(0, 243, 255, 0.2); }
-        .calc-keys .eq { grid-column: 1 / -1; background: linear-gradient(135deg, var(--teal), var(--blue)); }
-        .calc-keys .clear { color: var(--pink); background: rgba(255, 0, 230, 0.1); }
+        .calc-keys .op { color: var(--teal); background: rgba(0,243,255,0.1); }
+        .calc-keys .eq { grid-column: span 4; background: linear-gradient(135deg, var(--teal), var(--blue)); }
 
-        /* List Controls & Groups */
-        .list-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        select#sortMode {
-            width: auto;
-            background-color: var(--surface);
-            border: 1px solid rgba(255,255,255,0.1);
-            font-weight: 600;
-        }
-
-        .group-container {
-            background-color: var(--surface);
-            border-radius: var(--radius);
-            margin-bottom: 1rem;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        details > summary {
-            list-style: none;
-            padding: 1.2rem 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: var(--surface-light);
-        }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] > summary { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-
-        .summary-left { display: flex; align-items: center; gap: 1rem; }
-        .group-badge {
-            background: rgba(61, 90, 254, 0.2);
-            color: var(--teal);
-            padding: 0.4rem 1rem;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-        .group-total { font-size: 1.2rem; font-weight: 800; }
-
-        .item-list { padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.8rem 1rem;
-            background-color: rgba(255, 255, 255, 0.02);
-            border-radius: 12px;
-            transition: transform 0.2s ease;
-        }
-        .item:hover { transform: scale(1.01); background-color: rgba(255, 255, 255, 0.04); }
-
-        .item-details { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
-        .item-name { font-weight: 600; font-size: 1rem; }
-        .item-meta { font-size: 0.75rem; color: var(--blue); text-transform: uppercase; }
-        
-        .item-actions { display: flex; align-items: center; gap: 1rem; }
-        .item-price { font-weight: 600; margin-right: 0.5rem; }
-        
-        .action-icon {
-            cursor: pointer; opacity: 0.5; transition: opacity 0.2s, color 0.2s;
-            background: none; border: none; padding: 0; font-size: 1rem;
-        }
-        .action-icon:hover { opacity: 1; }
-        .icon-edit:hover { color: var(--teal); }
-        .icon-delete:hover { color: var(--red); }
-
-        input[type="file"] { display: none; }
-
-        /* Toast Notifications */
         .toast-container {
             position: fixed;
             top: 1.5rem;
@@ -455,98 +640,17 @@
         @keyframes toastIn  { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(20px); } }
 
-        /* Cancel Edit Button row */
-        .form-btn-row { grid-column: 1 / -1; display: flex; gap: 0.75rem; }
-        .form-btn-row .btn-add { grid-column: unset; flex: 1; }
-        .btn-cancel-edit {
-            display: none;
-            border-color: rgba(255, 0, 85, 0.35) !important;
-            color: var(--red) !important;
-            white-space: nowrap;
-        }
-
-        /* ===========================
-           MOBILE RESPONSIVE STYLES
-           =========================== */
         @media (max-width: 640px) {
-
             body { padding: 1rem 0.9rem; }
-
             h1 { font-size: 1.65rem; }
-
-            /* Tighter header */
-            .header-section { gap: 0.5rem; }
-            .btn-icon { padding: 0.5rem 0.75rem; font-size: 0.78rem; gap: 0.3rem; }
-
-            /* Balance scales way down */
-            .balance-showcase { padding: 1.5rem 1.25rem; border-radius: 18px; }
-            .balance-amount { font-size: 2.8rem; letter-spacing: -1px; }
-
-            /* Card padding tighter */
-            .card { padding: 1.1rem; border-radius: 14px; }
-
-            /* Single-column form on mobile */
-            .form-grid { grid-template-columns: 1fr; gap: 0.7rem; margin-bottom: 0.75rem; }
-
-            /* Prevent iOS from zooming on input focus (needs ≥16px) */
-            input, select, textarea { font-size: 1rem; }
-
-            /* Modals slide up as a bottom sheet */
-            .modal-overlay { align-items: flex-end; }
-            .modal-content {
-                width: 100% !important;
-                max-width: 100% !important;
-                border-radius: 24px 24px 0 0 !important;
-                padding: 1.5rem 1.25rem 2.25rem;
-                max-height: 92vh;
-                overflow-y: auto;
-                transform: translateY(40px);
-            }
-            .modal-overlay.active .modal-content { transform: translateY(0); }
-            textarea#jsonConsole { height: 190px; font-size: 0.85rem; }
-
-            /* Transaction list tightening */
-            .list-controls { gap: 0.5rem; margin-bottom: 0.75rem; }
-            .group-container { margin-bottom: 0.75rem; }
-            details > summary { padding: 0.9rem 1rem; }
-            .group-badge { font-size: 0.78rem; padding: 0.3rem 0.6rem; }
+            .balance-amount { font-size: 2.8rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .group-header-left { gap: 0.5rem; }
             .group-total { font-size: 1rem; }
-            .item-list { padding: 0.65rem 0.9rem; gap: 0.5rem; }
-
-            /* Items stay one row but use space efficiently */
-            .item { padding: 0.65rem 0.75rem; gap: 0.4rem; }
-            .item-details { min-width: 0; } /* enables text-overflow */
-            .item-name {
-                font-size: 0.9rem;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-            .item-meta { font-size: 0.68rem; }
-            .item-actions { gap: 0.4rem; }
-            .item-price { font-size: 0.88rem; margin-right: 0.15rem; }
-
-            /* Action icons: always visible + real touch targets */
-            .action-icon {
-                opacity: 1;
-                width: 34px;
-                height: 34px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 8px;
-                background: rgba(255, 255, 255, 0.04);
-                font-size: 1rem;
-                padding: 0;
-            }
-
-            /* Category input group stacks on small screens */
-            .category-input-group { flex-wrap: wrap; }
-            .category-input-group .btn-action { width: 100%; justify-content: center; }
-
-            /* Toasts move to the bottom — closer to thumbs */
-            .toast-container { top: auto; bottom: 1.25rem; left: 1rem; right: 1rem; }
-            .toast { max-width: 100%; }
+            .modal-content { padding: 1.2rem; }
+            .group-toggle { padding: 0.2rem 0.7rem; }
+            .group-toggle label { font-size: 0.75rem; white-space: normal; }
+            .counter-table input { width: 70px; }
         }
     </style>
 </head>
@@ -560,40 +664,42 @@
             <div class="data-controls">
                 <button class="btn-icon" onclick="toggleSection('categoryManager')">🏷️ Categories</button>
                 <button class="btn-icon" onclick="exportData()">📥 Backup</button>
-                <label class="btn-icon" style="margin: 0;">
-                    📤 Import <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+                <label class="btn-icon file-input-label">
+                    📤 Import
+                    <input type="file" id="importFile" accept=".json" onchange="importData(event)">
                 </label>
                 <button class="btn-icon" onclick="openModal('jsonDataModal')">📊 Data Console</button>
                 <button class="btn-icon" onclick="openModal('calcModal')">🧮 Calculator</button>
+                <button class="btn-icon" onclick="openModal('moneyCounterModal')">💰 Money Counter</button>
             </div>
         </div>
 
-        <!-- Global Total Balance -->
         <div class="balance-showcase">
             <span class="balance-label">Total Balance</span>
             <div class="balance-amount val-neutral" id="globalBalanceDisplay">$0.00</div>
         </div>
 
-        <!-- Main Input Card -->
         <div class="card">
             <form id="expenseForm">
                 <div class="form-grid">
                     <input type="date" id="dateInput" required>
                     <input type="text" id="itemInput" placeholder="Item Name" required>
-                    <input type="number" id="amountInput" placeholder="Amount (Use - for expense)" step="0.01" required>
+                    <input type="number" id="amountInput" placeholder="Amount (Use - for expense)" step="0.01">
                     <select id="categorySelect" required>
                         <option value="None" disabled selected>None</option>
                     </select>
-                    <!-- Hidden ID for edit mode -->
-                    <input type="hidden" id="editIdInput">
                     <div class="form-btn-row">
-                        <button type="button" class="btn-icon btn-cancel-edit" id="cancelEditBtn" onclick="cancelEdit()">✕ Cancel Edit</button>
+                        <div class="group-toggle">
+                            <input type="checkbox" id="isGroupCheckbox">
+                            <label for="isGroupCheckbox">📁 Group purchase</label>
+                        </div>
                         <button type="submit" class="btn-add" id="submitBtn">➕ Save Transaction</button>
+                        <button type="button" class="btn-icon btn-cancel-edit" id="cancelEditBtn" onclick="cancelEdit()">✕ Cancel Edit</button>
                     </div>
+                    <input type="hidden" id="editIdInput">
                 </div>
             </form>
 
-            <!-- Category Manager -->
             <div id="categoryManager" class="collapsible-section">
                 <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--text-muted);">Manage Categories</h3>
                 <div class="category-list" id="categoryTags"></div>
@@ -604,7 +710,6 @@
             </div>
         </div>
 
-        <!-- Expense Sorting and List -->
         <div class="list-controls">
             <h3 style="font-size: 1.2rem; color: var(--text-muted);">Transactions</h3>
             <select id="sortMode" onchange="renderTransactions()">
@@ -615,13 +720,63 @@
         <div id="expenseList"></div>
     </div>
 
+    <!-- Money Counter Modal -->
+    <div id="moneyCounterModal" class="modal-overlay" onclick="if(event.target===this)closeModal('moneyCounterModal')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('moneyCounterModal')">✕</button>
+            <h2 style="color: var(--teal); margin-bottom: 0.5rem;">Money Counter</h2>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">Enter quantities of coins and bills – totals update automatically.</p>
+            <div class="money-counter-grid">
+                <!-- Coins -->
+                <div class="counter-section">
+                    <h3>🪙 Coins</h3>
+                    <table class="counter-table" id="coinTable">
+                        <thead>
+                            <tr><th>Coin</th><th>Value</th><th>Quantity</th><th>Total</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Penny</td><td>$0.01</td><td><input type="number" id="coin_penny" value="0" min="0" step="1" class="coin-input"></td><td id="total_penny">$0.00</td></tr>
+                            <tr><td>Nickel</td><td>$0.05</td><td><input type="number" id="coin_nickel" value="0" min="0" step="1" class="coin-input"></td><td id="total_nickel">$0.00</td></tr>
+                            <tr><td>Dime</td><td>$0.10</td><td><input type="number" id="coin_dime" value="0" min="0" step="1" class="coin-input"></td><td id="total_dime">$0.00</td></tr>
+                            <tr><td>Quarter</td><td>$0.25</td><td><input type="number" id="coin_quarter" value="0" min="0" step="1" class="coin-input"></td><td id="total_quarter">$0.00</td></tr>
+                            <tr><td>Half Dollar</td><td>$0.50</td><td><input type="number" id="coin_half" value="0" min="0" step="1" class="coin-input"></td><td id="total_half">$0.00</td></tr>
+                            <tr><td>Dollar Coin</td><td>$1.00</td><td><input type="number" id="coin_dollarCoin" value="0" min="0" step="1" class="coin-input"></td><td id="total_dollarCoin">$0.00</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="counter-total-row">Coin total: <strong id="coinTotal">$0.00</strong></div>
+                </div>
+
+                <!-- Bills -->
+                <div class="counter-section">
+                    <h3>💵 Bills</h3>
+                    <table class="counter-table" id="billTable">
+                        <thead><tr><th>Bill</th><th>Value</th><th>Quantity</th><th>Total</th></tr></thead>
+                        <tbody>
+                            <tr><td>$1 Bill</td><td>$1.00</td><td><input type="number" id="bill_1" value="0" min="0" step="1" class="bill-input"></td><td id="total_bill1">$0.00</td></tr>
+                            <tr><td>$5 Bill</td><td>$5.00</td><td><input type="number" id="bill_5" value="0" min="0" step="1" class="bill-input"></td><td id="total_bill5">$0.00</td></tr>
+                            <tr><td>$10 Bill</td><td>$10.00</td><td><input type="number" id="bill_10" value="0" min="0" step="1" class="bill-input"></td><td id="total_bill10">$0.00</td></tr>
+                            <tr><td>$20 Bill</td><td>$20.00</td><td><input type="number" id="bill_20" value="0" min="0" step="1" class="bill-input"></td><td id="total_bill20">$0.00</td></tr>
+                            <tr><td>$50 Bill</td><td>$50.00</td><td><input type="number" id="bill_50" value="0" min="0" step="1" class="bill-input"></td><td id="total_bill50">$0.00</td></tr>
+                            <tr><td>$100 Bill</td><td>$100.00</td><td><input type="number" id="bill_100" value="0" min="0" step="1" class="bill-input"></td><td id="total_bill100">$0.00</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="counter-total-row">Bill total: <strong id="billTotal">$0.00</strong></div>
+                </div>
+
+                <div class="money-summary">
+                    <span style="font-size: 1rem;">💰 Total Cash Value: </span>
+                    <strong id="totalCashValue" style="font-size: 1.4rem; color: var(--teal);">$0.00</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Data Console Modal -->
     <div id="jsonDataModal" class="modal-overlay" onclick="if(event.target===this)closeModal('jsonDataModal')">
         <div class="modal-content" style="max-width: 540px;">
             <button class="modal-close" onclick="closeModal('jsonDataModal')">✕</button>
             <h2 style="color: var(--teal); margin-bottom: 0.5rem;">Data Console</h2>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">View and edit your raw JSON data directly.</p>
-            <h3 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted);">RAW DATA</h3>
             <textarea id="jsonConsole"></textarea>
             <div style="display: flex; gap: 0.75rem; margin-top: 0;">
                 <button type="button" id="resetDefaultBtn" class="btn-icon" style="flex: 1; justify-content: center; border-color: rgba(255,0,85,0.35); color: var(--red);" onclick="resetToDefault()">🔄 Reset to Default</button>
@@ -638,26 +793,10 @@
             <div class="calculator">
                 <input type="text" id="calcDisplay" readonly placeholder="0">
                 <div class="calc-keys">
-                    <button onclick="calcPress('7')">7</button>
-                    <button onclick="calcPress('8')">8</button>
-                    <button onclick="calcPress('9')">9</button>
-                    <button onclick="calcPress('/')" class="op">÷</button>
-
-                    <button onclick="calcPress('4')">4</button>
-                    <button onclick="calcPress('5')">5</button>
-                    <button onclick="calcPress('6')">6</button>
-                    <button onclick="calcPress('*')" class="op">×</button>
-
-                    <button onclick="calcPress('1')">1</button>
-                    <button onclick="calcPress('2')">2</button>
-                    <button onclick="calcPress('3')">3</button>
-                    <button onclick="calcPress('-')" class="op">−</button>
-
-                    <button onclick="calcPress('C')" class="clear">C</button>
-                    <button onclick="calcPress('0')">0</button>
-                    <button onclick="calcPress('.')" class="op">.</button>
-                    <button onclick="calcPress('+')" class="op">+</button>
-
+                    <button onclick="calcPress('7')">7</button><button onclick="calcPress('8')">8</button><button onclick="calcPress('9')">9</button><button onclick="calcPress('/')" class="op">÷</button>
+                    <button onclick="calcPress('4')">4</button><button onclick="calcPress('5')">5</button><button onclick="calcPress('6')">6</button><button onclick="calcPress('*')" class="op">×</button>
+                    <button onclick="calcPress('1')">1</button><button onclick="calcPress('2')">2</button><button onclick="calcPress('3')">3</button><button onclick="calcPress('-')" class="op">−</button>
+                    <button onclick="calcPress('C')" class="clear">C</button><button onclick="calcPress('0')">0</button><button onclick="calcPress('.')" class="op">.</button><button onclick="calcPress('+')" class="op">+</button>
                     <button onclick="calcPress('=')" class="eq">=</button>
                 </div>
             </div>
@@ -665,13 +804,12 @@
     </div>
 
     <script>
-        // Core State
+        // ---------- BUDGET TRACKER CORE (flat list + manual groups) ----------
         let appData = {
             categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'],
             transactions: []
         };
 
-        // DOM Elements
         const expenseForm = document.getElementById('expenseForm');
         const categorySelect = document.getElementById('categorySelect');
         const expenseListContainer = document.getElementById('expenseList');
@@ -680,12 +818,34 @@
         const globalBalanceDisplay = document.getElementById('globalBalanceDisplay');
         const calcDisplay = document.getElementById('calcDisplay');
 
-        // Init
+        function formatDate(isoDate) {
+            if (!isoDate) return '';
+            const [year, month, day] = isoDate.split('-');
+            const dateObj = new Date(year, month-1, day);
+            return dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        function computeGroupTotal(group) {
+            if (!group.subItems) return 0;
+            return group.subItems.reduce((sum, si) => sum + si.amount, 0);
+        }
+        function calculateGlobalBalance() {
+            let total = 0;
+            for (let t of appData.transactions) {
+                if (t.isGroup) total += computeGroupTotal(t);
+                else total += t.amount;
+            }
+            const prefix = total < 0 ? '-' : '';
+            globalBalanceDisplay.textContent = `${prefix}$${Math.abs(total).toFixed(2)}`;
+            globalBalanceDisplay.className = 'balance-amount';
+            if (total > 0) globalBalanceDisplay.classList.add('val-positive');
+            else if (total < 0) globalBalanceDisplay.classList.add('val-negative');
+            else globalBalanceDisplay.classList.add('val-neutral');
+        }
+
         dateInput.valueAsDate = new Date();
         loadLocalData();
         renderUI();
 
-        // --- UI Rendering ---
         function renderUI() {
             renderCategories();
             renderCategoryManager();
@@ -697,23 +857,20 @@
 
         function toggleSection(id) {
             const el = document.getElementById(id);
-            if (el.classList.contains('active')) {
-                el.classList.remove('active');
-            } else {
+            if (el.classList.contains('active')) el.classList.remove('active');
+            else {
                 document.querySelectorAll('.collapsible-section').forEach(s => s.classList.remove('active'));
                 el.classList.add('active');
             }
         }
 
-        // --- Modal & Calculator ---
         function openModal(id) {
             document.getElementById(id).classList.add('active');
             if (id === 'jsonDataModal') updateDevConsole();
+            if (id === 'calcModal') setTimeout(() => calcDisplay.focus(), 50);
+            if (id === 'moneyCounterModal') updateMoneyCounterTotals(); // refresh totals when opened
         }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
         function showToast(message, type = 'info') {
             const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
@@ -729,61 +886,41 @@
         }
 
         function calcPress(val) {
-            if (val === 'C') {
-                calcDisplay.value = '';
-            } else if (val === '=') {
+            if (val === 'C') calcDisplay.value = '';
+            else if (val === '=') {
                 try {
-                    // Evaluate math safely via anonymous function
-                    let result = new Function('return ' + calcDisplay.value)();
+                    let expr = calcDisplay.value.replace(/[x×]/gi, '*');
+                    let result = new Function('return ' + expr)();
                     calcDisplay.value = Number.isInteger(result) ? result : parseFloat(result).toFixed(2);
-                } catch(e) {
-                    calcDisplay.value = 'Error';
-                    setTimeout(() => calcDisplay.value = '', 1000);
-                }
+                } catch(e) { calcDisplay.value = 'Error'; setTimeout(() => calcDisplay.value = '', 1000); }
             } else {
                 if (calcDisplay.value === 'Error') calcDisplay.value = '';
                 calcDisplay.value += val;
             }
+            calcDisplay.focus();
         }
 
-        // --- Global Balance ---
-        function calculateGlobalBalance() {
-            const total = appData.transactions.reduce((sum, t) => sum + t.amount, 0);
-            const prefix = total < 0 ? '-' : '';
-            const formattedTotal = Math.abs(total).toFixed(2);
-            
-            globalBalanceDisplay.textContent = `${prefix}$${formattedTotal}`;
-            globalBalanceDisplay.className = 'balance-amount';
-            
-            if (total > 0) globalBalanceDisplay.classList.add('val-positive');
-            else if (total < 0) globalBalanceDisplay.classList.add('val-negative');
-            else globalBalanceDisplay.classList.add('val-neutral');
-        }
-
-        // --- Categories ---
+        // Categories
         function renderCategories() {
-            const currentValue = categorySelect.value;
+            const current = categorySelect.value;
             categorySelect.innerHTML = '<option value="None">None</option>';
-            appData.categories.forEach(cat => {
-                const option = document.createElement('option');
-                option.value = cat;
-                option.textContent = cat;
-                categorySelect.appendChild(option);
+            appData.categories.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c; opt.textContent = c;
+                categorySelect.appendChild(opt);
             });
-            categorySelect.value = (appData.categories.includes(currentValue) || currentValue === 'None') ? currentValue : 'None';
+            categorySelect.value = (appData.categories.includes(current) || current === 'None') ? current : 'None';
         }
-
         function renderCategoryManager() {
             const container = document.getElementById('categoryTags');
             container.innerHTML = '';
             appData.categories.forEach(cat => {
                 const tag = document.createElement('div');
                 tag.className = 'category-tag';
-                tag.innerHTML = `${cat} <span onclick="removeCategory('${cat}')">✕</span>`;
+                tag.innerHTML = `${escapeHtml(cat)} <span onclick="removeCategory('${cat.replace(/'/g, "\\'")}')">✕</span>`;
                 container.appendChild(tag);
             });
         }
-
         function addCategory() {
             const input = document.getElementById('newCategoryInput');
             const newCat = input.value.trim();
@@ -792,294 +929,352 @@
                 input.value = '';
                 renderUI();
                 categorySelect.value = newCat;
-            }
+                showToast(`Category "${newCat}" added`, 'success');
+            } else showToast('Invalid or duplicate', 'warning');
         }
-
         function removeCategory(catName) {
             appData.categories = appData.categories.filter(c => c !== catName);
             appData.transactions.forEach(t => { if(t.category === catName) t.category = 'None'; });
             renderUI();
         }
 
-        // --- Transactions ---
+        // Transactions
         expenseForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const editId = document.getElementById('editIdInput').value;
-            const amountVal = parseFloat(document.getElementById('amountInput').value);
-            
-            const transaction = {
-                id: editId ? parseInt(editId) : Date.now(),
-                date: document.getElementById('dateInput').value,
-                item: document.getElementById('itemInput').value,
-                amount: amountVal,
-                category: categorySelect.value
-            };
+            const isGroup = document.getElementById('isGroupCheckbox').checked;
+            const date = document.getElementById('dateInput').value;
+            const title = document.getElementById('itemInput').value.trim();
+            if (!title) { showToast('Title required', 'error'); return; }
+            const category = categorySelect.value;
+            const amountRaw = document.getElementById('amountInput').value;
+            const amount = parseFloat(amountRaw);
 
             if (editId) {
-                const index = appData.transactions.findIndex(t => t.id === parseInt(editId));
-                appData.transactions[index] = transaction;
-                document.getElementById('editIdInput').value = '';
-                document.getElementById('submitBtn').innerHTML = '➕ Save Transaction';
-                document.getElementById('cancelEditBtn').style.display = 'none';
-                showToast('Transaction updated!', 'success');
-            } else {
-                appData.transactions.push(transaction);
-                showToast('Transaction saved!', 'success');
+                const existing = appData.transactions.find(t => t.id === parseInt(editId));
+                if (existing) {
+                    if (existing.isGroup) {
+                        existing.item = title; existing.date = date; existing.category = category;
+                        showToast('Group updated', 'success');
+                    } else {
+                        if (isNaN(amount)) { showToast('Valid amount required', 'error'); return; }
+                        existing.item = title; existing.date = date; existing.amount = amount; existing.category = category;
+                        showToast('Transaction updated', 'success');
+                    }
+                    cancelEdit(); renderUI(); return;
+                }
             }
-
+            if (isGroup) {
+                appData.transactions.push({ id: Date.now(), date, item: title, category, isGroup: true, subItems: [] });
+                showToast(`Group "${title}" created`, 'success');
+            } else {
+                if (isNaN(amount)) { showToast('Enter a valid amount', 'error'); return; }
+                appData.transactions.push({ id: Date.now(), date, item: title, amount, category, isGroup: false });
+                showToast(`"${title}" added`, 'success');
+            }
             expenseForm.reset();
-            dateInput.value = transaction.date; 
-            categorySelect.value = 'None';
+            dateInput.valueAsDate = new Date();
+            document.getElementById('isGroupCheckbox').checked = false;
+            document.getElementById('amountInput').value = '';
             renderUI();
         });
 
         function editTransaction(id) {
             const t = appData.transactions.find(x => x.id === id);
-            if(t) {
+            if (t && !t.isGroup) {
                 document.getElementById('editIdInput').value = t.id;
                 document.getElementById('dateInput').value = t.date;
                 document.getElementById('itemInput').value = t.item;
                 document.getElementById('amountInput').value = t.amount;
                 categorySelect.value = t.category;
+                document.getElementById('isGroupCheckbox').checked = false;
                 document.getElementById('submitBtn').innerHTML = '🔄 Update Transaction';
                 document.getElementById('cancelEditBtn').style.display = 'flex';
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
-
         function cancelEdit() {
             document.getElementById('editIdInput').value = '';
             document.getElementById('submitBtn').innerHTML = '➕ Save Transaction';
             document.getElementById('cancelEditBtn').style.display = 'none';
             expenseForm.reset();
             dateInput.valueAsDate = new Date();
+            document.getElementById('isGroupCheckbox').checked = false;
             categorySelect.value = 'None';
         }
-
         function deleteTransaction(id, btn) {
             if (btn && btn.dataset.confirming) {
                 appData.transactions = appData.transactions.filter(t => t.id !== id);
-                renderUI();
-                showToast('Transaction deleted.', 'success');
+                renderUI(); showToast('Deleted.', 'success');
+                delete btn.dataset.confirming;
             } else if (btn) {
                 btn.dataset.confirming = 'true';
                 btn.textContent = '?';
-                btn.title = 'Click again to confirm';
                 btn.style.color = 'var(--red)';
-                btn.style.opacity = '1';
                 setTimeout(() => {
                     if (btn.isConnected && btn.dataset.confirming) {
                         delete btn.dataset.confirming;
                         btn.textContent = '✕';
-                        btn.title = 'Delete';
                         btn.style.color = '';
-                        btn.style.opacity = '';
                     }
-                }, 2500);
+                }, 2000);
             }
         }
 
-        // --- Grouping & Display Logic ---
-        function groupTransactionsByDate() {
-            return appData.transactions.reduce((acc, curr) => {
-                if (!acc[curr.date]) acc[curr.date] = { items: [], total: 0 };
-                acc[curr.date].items.push(curr);
-                acc[curr.date].total += curr.amount;
-                return acc;
-            }, {});
+        // Group sub-item handlers
+        function addSubItemToGroup(groupId) {
+            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
+            if (!group) return;
+            const nameInput = document.getElementById(`subName_${groupId}`);
+            const amountInput = document.getElementById(`subAmount_${groupId}`);
+            const name = nameInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+            if (!name || isNaN(amount)) { showToast('Name and valid amount required', 'error'); return; }
+            if (!group.subItems) group.subItems = [];
+            group.subItems.push({ name, amount });
+            nameInput.value = ''; amountInput.value = '';
+            renderUI(); showToast(`Added "${name}"`, 'success');
+        }
+        function editSubItem(groupId, idx) {
+            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
+            if (!group || !group.subItems[idx]) return;
+            const si = group.subItems[idx];
+            const newName = prompt('Edit sub-item name:', si.name);
+            if (newName !== null) si.name = newName.trim() || si.name;
+            const newAmount = parseFloat(prompt('Edit amount:', si.amount));
+            if (!isNaN(newAmount)) si.amount = newAmount;
+            renderUI(); showToast('Sub-item updated', 'info');
+        }
+        function deleteSubItem(groupId, idx) {
+            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
+            if (group && group.subItems) {
+                group.subItems.splice(idx, 1);
+                renderUI(); showToast('Sub-item removed', 'success');
+            }
+        }
+        function editGroupMeta(groupId) {
+            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
+            if (!group) return;
+            const newTitle = prompt('Edit group title:', group.item);
+            if (newTitle !== null) group.item = newTitle.trim() || group.item;
+            const newCat = prompt('Edit category:', group.category);
+            if (newCat !== null && newCat.trim()) {
+                if (!appData.categories.includes(newCat.trim())) appData.categories.push(newCat.trim());
+                group.category = newCat.trim(); renderCategories();
+            }
+            const newDate = prompt('Edit date (YYYY-MM-DD):', group.date);
+            if (newDate && /^\d{4}-\d{2}-\d{2}$/.test(newDate)) group.date = newDate;
+            renderUI(); showToast('Group updated', 'success');
         }
 
-        function groupTransactionsByCategory() {
-            return appData.transactions.reduce((acc, curr) => {
-                const cat = curr.category || 'None';
-                if (!acc[cat]) acc[cat] = { items: [], total: 0 };
-                acc[cat].items.push(curr);
-                acc[cat].total += curr.amount;
-                return acc;
-            }, {});
-        }
-
+        // Flat list rendering
         function renderTransactions() {
-            expenseListContainer.innerHTML = '';
             const sortMode = document.getElementById('sortMode').value;
-            let groupedData, sortedKeys;
+            let items = [...appData.transactions];
+            if (sortMode === 'date') items.sort((a,b) => new Date(b.date) - new Date(a.date));
+            else items.sort((a,b) => a.category.localeCompare(b.category) || new Date(b.date) - new Date(a.date));
 
-            if (sortMode === 'date') {
-                groupedData = groupTransactionsByDate();
-                sortedKeys = Object.keys(groupedData).sort((a, b) => new Date(b) - new Date(a));
-            } else {
-                groupedData = groupTransactionsByCategory();
-                sortedKeys = Object.keys(groupedData).sort(); // Alphabetical category sort
+            expenseListContainer.innerHTML = '';
+            if (items.length === 0) {
+                expenseListContainer.innerHTML = '<div class="card" style="text-align:center;">✨ No transactions yet.</div>';
+                return;
             }
-
-            sortedKeys.forEach(key => {
-                const data = groupedData[key];
-                let displayTitle = key;
-
-                if (sortMode === 'date') {
-                    const dateObj = new Date(key + 'T00:00:00');
-                    displayTitle = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-                }
-                
-                const totalClass = data.total >= 0 ? 'val-positive' : 'val-negative';
-                const totalPrefix = data.total >= 0 ? '+' : '';
-
-                const details = document.createElement('details');
-                details.className = 'group-container';
-                details.open = true; // Auto-open categories/dates by default
-                
-                const summary = document.createElement('summary');
-                summary.innerHTML = `
-                    <div class="summary-left">
-                        <span class="group-badge">${displayTitle}</span>
-                    </div>
-                    <div class="group-total ${totalClass}">${totalPrefix}$${data.total.toFixed(2)}</div>
-                `;
-
-                const itemList = document.createElement('div');
-                itemList.className = 'item-list';
-
-                data.items.forEach(item => {
-                    const itemClass = item.amount >= 0 ? 'val-positive' : 'val-negative';
-                    const itemPrefix = item.amount >= 0 ? '+' : '';
-                    
-                    // Show whatever metadata ISN'T the main grouping (Show category if sorted by date, show date if sorted by category)
-                    const itemMetaText = sortMode === 'date' ? item.category : item.date;
-
-                    const itemDiv = document.createElement('div');
-                    itemDiv.className = 'item';
-                    itemDiv.innerHTML = `
-                        <div class="item-details">
-                            <span class="item-name">${item.item}</span>
-                            <span class="item-meta">${itemMetaText}</span>
+            for (let item of items) {
+                if (item.isGroup) {
+                    const groupTotal = computeGroupTotal(item);
+                    const totalClass = groupTotal >= 0 ? 'val-positive' : 'val-negative';
+                    const prefix = groupTotal >= 0 ? '+' : '';
+                    const groupDiv = document.createElement('div');
+                    groupDiv.className = 'group-wrapper';
+                    groupDiv.innerHTML = `
+                        <details class="group-details" open>
+                            <summary>
+                                <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                                    <div class="group-header-left">
+                                        <span class="group-title">📁 ${escapeHtml(item.item)}</span>
+                                        <span class="group-cat">${escapeHtml(item.category || 'None')}</span>
+                                        <span class="group-date">📅 ${formatDate(item.date)}</span>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                                        <span class="group-total ${totalClass}">${prefix}$${Math.abs(groupTotal).toFixed(2)}</span>
+                                        <div class="group-actions">
+                                            <button onclick="editGroupMeta(${item.id})">✎</button>
+                                            <button onclick="deleteTransaction(${item.id}, this)">🗑</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="item-list">
+                                ${item.subItems && item.subItems.length ? item.subItems.map((si, idx) => `
+                                    <div class="subitem-row">
+                                        <span class="subitem-name">${escapeHtml(si.name)}</span>
+                                        <div style="display:flex; gap:1rem; align-items:center;">
+                                            <span class="subitem-amount ${si.amount >= 0 ? 'val-positive' : 'val-negative'}">${si.amount >= 0 ? '+' : ''}$${Math.abs(si.amount).toFixed(2)}</span>
+                                            <div class="subitem-actions">
+                                                <button onclick="editSubItem(${item.id}, ${idx})">✎</button>
+                                                <button onclick="deleteSubItem(${item.id}, ${idx})">✕</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : '<div style="color:var(--text-muted);">No sub‑items yet.</div>'}
+                                <div class="add-subitem">
+                                    <input type="text" id="subName_${item.id}" placeholder="Item name">
+                                    <input type="number" id="subAmount_${item.id}" placeholder="Amount" step="0.01">
+                                    <button onclick="addSubItemToGroup(${item.id})">+ Add</button>
+                                </div>
+                            </div>
+                        </details>
+                    `;
+                    expenseListContainer.appendChild(groupDiv);
+                } else {
+                    const amountClass = item.amount >= 0 ? 'val-positive' : 'val-negative';
+                    const prefix = item.amount >= 0 ? '+' : '';
+                    const singleDiv = document.createElement('div');
+                    singleDiv.className = 'single-transaction';
+                    singleDiv.innerHTML = `
+                        <div class="single-info">
+                            <div class="single-title">
+                                <span>${escapeHtml(item.item)}</span>
+                                <span class="single-badge">${escapeHtml(item.category || 'None')}</span>
+                            </div>
+                            <div class="single-date">📅 ${formatDate(item.date)}</div>
                         </div>
-                        <div class="item-actions">
-                            <span class="item-price ${itemClass}">${itemPrefix}$${item.amount.toFixed(2)}</span>
-                            <button class="action-icon icon-edit" onclick="editTransaction(${item.id})" title="Edit">✎</button>
-                            <button class="action-icon icon-delete" onclick="deleteTransaction(${item.id}, this)" title="Delete">✕</button>
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <span class="single-amount ${amountClass}">${prefix}$${Math.abs(item.amount).toFixed(2)}</span>
+                            <div class="item-actions">
+                                <button class="action-icon" onclick="editTransaction(${item.id})">✎</button>
+                                <button class="action-icon" onclick="deleteTransaction(${item.id}, this)">✕</button>
+                            </div>
                         </div>
                     `;
-                    itemList.appendChild(itemDiv);
-                });
-
-                details.appendChild(summary);
-                details.appendChild(itemList);
-                expenseListContainer.appendChild(details);
-            });
-        }
-
-        // --- Data Handling ---
-        function updateDevConsole() {
-            jsonConsole.value = JSON.stringify(appData, null, 4);
-        }
-
-        function applyJson() {
-            try {
-                const parsed = JSON.parse(jsonConsole.value);
-                if (parsed.categories && parsed.transactions) {
-                    appData = parsed;
-                    renderUI();
-                    closeModal('jsonDataModal');
-                } else {
-                    showToast("Invalid JSON: must contain 'categories' and 'transactions'.", 'error');
+                    expenseListContainer.appendChild(singleDiv);
                 }
-            } catch (e) {
-                showToast('JSON parse error: ' + e.message, 'error');
             }
         }
 
+        // Data persistence
+        function updateDevConsole() { jsonConsole.value = JSON.stringify(appData, null, 4); }
+        function applyJson() {
+            try { const p = JSON.parse(jsonConsole.value); if(p.categories && p.transactions) { appData = p; renderUI(); closeModal('jsonDataModal'); showToast('Data applied', 'success'); } else throw new Error(); } catch(e) { showToast('Invalid JSON', 'error'); }
+        }
         function resetToDefault() {
             const btn = document.getElementById('resetDefaultBtn');
             if (btn.dataset.confirming) {
-                appData = {
-                    categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'],
-                    transactions: []
-                };
-                renderUI();
-                closeModal('jsonDataModal');
-                showToast('Data reset to defaults.', 'success');
+                appData = { categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'], transactions: [] };
+                renderUI(); closeModal('jsonDataModal'); showToast('Reset to default', 'success');
             } else {
                 btn.dataset.confirming = 'true';
                 btn.textContent = '⚠️ Click again to confirm';
-                setTimeout(() => {
-                    if (btn.dataset.confirming) {
-                        delete btn.dataset.confirming;
-                        btn.textContent = '🔄 Reset to Default';
-                    }
-                }, 3000);
+                setTimeout(() => { if(btn.dataset.confirming) { delete btn.dataset.confirming; btn.textContent = '🔄 Reset to Default'; } }, 3000);
             }
         }
-
         function exportData() {
             const dataStr = JSON.stringify(appData, null, 2);
             const blob = new Blob([dataStr], { type: "application/json" });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `budget_backup_${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
+            const a = document.createElement('a'); a.href = url; a.download = `budget_backup_${new Date().toISOString().split('T')[0]}.json`; a.click(); URL.revokeObjectURL(url);
         }
-
         function importData(event) {
             const file = event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = (e) => {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (imported.categories && imported.transactions) {
-                        appData = imported;
-                        renderUI();
-                        showToast('Data imported successfully!', 'success');
-                    } else { showToast('Invalid backup file format.', 'error'); }
-                } catch (err) { showToast('Error reading file.', 'error'); }
+                try { const imported = JSON.parse(e.target.result); if(imported.categories && imported.transactions) { appData = imported; renderUI(); showToast('Import successful', 'success'); } else showToast('Invalid format', 'error'); } catch(err) { showToast('Error reading file', 'error'); }
                 event.target.value = "";
             };
             reader.readAsText(file);
         }
-
         function saveLocalData() { localStorage.setItem('budgetProData', JSON.stringify(appData)); }
-
-        // --- Keyboard Support ---
-        document.addEventListener('keydown', function(e) {
-            const calcOpen = document.getElementById('calcModal').classList.contains('active');
-            const dataOpen = document.getElementById('jsonDataModal').classList.contains('active');
-
-            if (e.key === 'Escape') {
-                if (calcOpen) closeModal('calcModal');
-                if (dataOpen) closeModal('jsonDataModal');
-                return;
-            }
-
-            if (!calcOpen) return;
-
-            const key = e.key;
-            if (key >= '0' && key <= '9')              calcPress(key);
-            else if (key === '+')                       calcPress('+');
-            else if (key === '-')                       calcPress('-');
-            else if (key === '*')                       calcPress('*');
-            else if (key === '/') { e.preventDefault(); calcPress('/'); }
-            else if (key === '.')                       calcPress('.');
-            else if (key === 'Enter' || key === '=')    calcPress('=');
-            else if (key === 'Backspace') {
-                e.preventDefault();
-                calcDisplay.value = calcDisplay.value.slice(0, -1);
-            }
-            else if (key === 'Delete' || key === 'c' || key === 'C') calcPress('C');
-        });
-
         function loadLocalData() {
             const stored = localStorage.getItem('budgetProData');
-            if (stored) {
-                try { 
-                    appData = JSON.parse(stored); 
-                    if (!appData.categories.includes('🧾 Tax')) appData.categories.push('🧾 Tax');
-                } 
-                catch (e) { console.error("Could not load local data"); }
-            }
+            if (stored) { try { appData = JSON.parse(stored); if (!appData.categories.includes('🧾 Tax')) appData.categories.push('🧾 Tax'); } catch(e) {} }
         }
+        function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+
+        // ---------- MONEY COUNTER LOGIC ----------
+        function updateMoneyCounterTotals() {
+            const coins = [
+                { id: 'penny', value: 0.01, totalId: 'total_penny' },
+                { id: 'nickel', value: 0.05, totalId: 'total_nickel' },
+                { id: 'dime', value: 0.10, totalId: 'total_dime' },
+                { id: 'quarter', value: 0.25, totalId: 'total_quarter' },
+                { id: 'half', value: 0.50, totalId: 'total_half' },
+                { id: 'dollarCoin', value: 1.00, totalId: 'total_dollarCoin' }
+            ];
+            let coinSum = 0;
+            for (let coin of coins) {
+                const qty = parseFloat(document.getElementById(`coin_${coin.id}`).value) || 0;
+                const total = qty * coin.value;
+                document.getElementById(coin.totalId).innerText = `$${total.toFixed(2)}`;
+                coinSum += total;
+            }
+            document.getElementById('coinTotal').innerText = `$${coinSum.toFixed(2)}`;
+
+            const bills = [
+                { id: '1', value: 1.00, totalId: 'total_bill1' },
+                { id: '5', value: 5.00, totalId: 'total_bill5' },
+                { id: '10', value: 10.00, totalId: 'total_bill10' },
+                { id: '20', value: 20.00, totalId: 'total_bill20' },
+                { id: '50', value: 50.00, totalId: 'total_bill50' },
+                { id: '100', value: 100.00, totalId: 'total_bill100' }
+            ];
+            let billSum = 0;
+            for (let bill of bills) {
+                const qty = parseFloat(document.getElementById(`bill_${bill.id}`).value) || 0;
+                const total = qty * bill.value;
+                document.getElementById(bill.totalId).innerText = `$${total.toFixed(2)}`;
+                billSum += total;
+            }
+            document.getElementById('billTotal').innerText = `$${billSum.toFixed(2)}`;
+            const totalCash = coinSum + billSum;
+            document.getElementById('totalCashValue').innerText = `$${totalCash.toFixed(2)}`;
+        }
+
+        // Attach event listeners to money counter inputs
+        function initMoneyCounter() {
+            const coinInputs = document.querySelectorAll('.coin-input, .bill-input');
+            coinInputs.forEach(inp => {
+                inp.addEventListener('input', updateMoneyCounterTotals);
+            });
+        }
+
+        // Override openModal to also refresh money counter when that modal is opened
+        const originalOpenModal = openModal;
+        window.openModal = function(id) {
+            originalOpenModal(id);
+            if (id === 'moneyCounterModal') {
+                setTimeout(updateMoneyCounterTotals, 50);
+            }
+        };
+
+        // Keyboard support for calculator
+        document.addEventListener('keydown', function(e) {
+            const calcModal = document.getElementById('calcModal');
+            const isCalcOpen = calcModal.classList.contains('active');
+            const dataModal = document.getElementById('jsonDataModal');
+            const isDataOpen = dataModal.classList.contains('active');
+            if (e.key === 'Escape') {
+                if (isCalcOpen) closeModal('calcModal');
+                if (isDataOpen) closeModal('jsonDataModal');
+                if (document.getElementById('moneyCounterModal').classList.contains('active')) closeModal('moneyCounterModal');
+                return;
+            }
+            if (!isCalcOpen) return;
+            const controlKeys = ['+', '-', '*', '/', '.', 'Enter', '=', 'Backspace', 'Delete', 'c', 'C', 'x', 'X'];
+            if (controlKeys.includes(e.key) || (e.key >= '0' && e.key <= '9')) e.preventDefault();
+            if (e.key >= '0' && e.key <= '9') calcPress(e.key);
+            else if (e.key === '+') calcPress('+');
+            else if (e.key === '-') calcPress('-');
+            else if (e.key === '*') calcPress('*');
+            else if (e.key === '/') calcPress('/');
+            else if (e.key === '.' || e.key === ',') calcPress('.');
+            else if (e.key === 'Enter' || e.key === '=') calcPress('=');
+            else if (e.key === 'Backspace') calcDisplay.value = calcDisplay.value.slice(0, -1);
+            else if (e.key === 'Delete' || e.key === 'c' || e.key === 'C') calcPress('C');
+            else if (e.key === 'x' || e.key === 'X') calcPress('*');
+        });
+
+        initMoneyCounter();
     </script>
 </body>
 </html>
