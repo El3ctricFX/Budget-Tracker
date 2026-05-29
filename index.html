@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Sleek Budget Tracker – with Money Counter</title>
+    <title>Budget Tracker – with Money Counter</title>
 
     <!-- Custom Neon Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111116'/><circle cx='50' cy='50' r='30' stroke='%2300f3ff' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='15' fill='%23ff00e6'/></svg>">
@@ -818,6 +818,15 @@
         const globalBalanceDisplay = document.getElementById('globalBalanceDisplay');
         const calcDisplay = document.getElementById('calcDisplay');
 
+        // Helper: format money with commas and 2 decimals
+        function formatMoney(amount, showPlus = false) {
+            const absAmount = Math.abs(amount);
+            const formatted = absAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (amount < 0) return `-$${formatted}`;
+            if (showPlus && amount > 0) return `+$${formatted}`;
+            return `$${formatted}`;
+        }
+
         function formatDate(isoDate) {
             if (!isoDate) return '';
             const [year, month, day] = isoDate.split('-');
@@ -834,8 +843,7 @@
                 if (t.isGroup) total += computeGroupTotal(t);
                 else total += t.amount;
             }
-            const prefix = total < 0 ? '-' : '';
-            globalBalanceDisplay.textContent = `${prefix}$${Math.abs(total).toFixed(2)}`;
+            globalBalanceDisplay.textContent = formatMoney(total);
             globalBalanceDisplay.className = 'balance-amount';
             if (total > 0) globalBalanceDisplay.classList.add('val-positive');
             else if (total < 0) globalBalanceDisplay.classList.add('val-negative');
@@ -868,7 +876,7 @@
             document.getElementById(id).classList.add('active');
             if (id === 'jsonDataModal') updateDevConsole();
             if (id === 'calcModal') setTimeout(() => calcDisplay.focus(), 50);
-            if (id === 'moneyCounterModal') updateMoneyCounterTotals(); // refresh totals when opened
+            if (id === 'moneyCounterModal') updateMoneyCounterTotals();
         }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -1083,7 +1091,6 @@
                 if (item.isGroup) {
                     const groupTotal = computeGroupTotal(item);
                     const totalClass = groupTotal >= 0 ? 'val-positive' : 'val-negative';
-                    const prefix = groupTotal >= 0 ? '+' : '';
                     const groupDiv = document.createElement('div');
                     groupDiv.className = 'group-wrapper';
                     groupDiv.innerHTML = `
@@ -1096,7 +1103,7 @@
                                         <span class="group-date">📅 ${formatDate(item.date)}</span>
                                     </div>
                                     <div style="display:flex; align-items:center; gap:0.5rem;">
-                                        <span class="group-total ${totalClass}">${prefix}$${Math.abs(groupTotal).toFixed(2)}</span>
+                                        <span class="group-total ${totalClass}">${formatMoney(groupTotal, true)}</span>
                                         <div class="group-actions">
                                             <button onclick="editGroupMeta(${item.id})">✎</button>
                                             <button onclick="deleteTransaction(${item.id}, this)">🗑</button>
@@ -1109,7 +1116,7 @@
                                     <div class="subitem-row">
                                         <span class="subitem-name">${escapeHtml(si.name)}</span>
                                         <div style="display:flex; gap:1rem; align-items:center;">
-                                            <span class="subitem-amount ${si.amount >= 0 ? 'val-positive' : 'val-negative'}">${si.amount >= 0 ? '+' : ''}$${Math.abs(si.amount).toFixed(2)}</span>
+                                            <span class="subitem-amount ${si.amount >= 0 ? 'val-positive' : 'val-negative'}">${formatMoney(si.amount, true)}</span>
                                             <div class="subitem-actions">
                                                 <button onclick="editSubItem(${item.id}, ${idx})">✎</button>
                                                 <button onclick="deleteSubItem(${item.id}, ${idx})">✕</button>
@@ -1128,7 +1135,6 @@
                     expenseListContainer.appendChild(groupDiv);
                 } else {
                     const amountClass = item.amount >= 0 ? 'val-positive' : 'val-negative';
-                    const prefix = item.amount >= 0 ? '+' : '';
                     const singleDiv = document.createElement('div');
                     singleDiv.className = 'single-transaction';
                     singleDiv.innerHTML = `
@@ -1140,7 +1146,7 @@
                             <div class="single-date">📅 ${formatDate(item.date)}</div>
                         </div>
                         <div style="display:flex; align-items:center; gap:0.6rem;">
-                            <span class="single-amount ${amountClass}">${prefix}$${Math.abs(item.amount).toFixed(2)}</span>
+                            <span class="single-amount ${amountClass}">${formatMoney(item.amount, true)}</span>
                             <div class="item-actions">
                                 <button class="action-icon" onclick="editTransaction(${item.id})">✎</button>
                                 <button class="action-icon" onclick="deleteTransaction(${item.id}, this)">✕</button>
@@ -1191,7 +1197,7 @@
         }
         function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
 
-        // ---------- MONEY COUNTER LOGIC ----------
+        // ---------- MONEY COUNTER LOGIC with thousands separator ----------
         function updateMoneyCounterTotals() {
             const coins = [
                 { id: 'penny', value: 0.01, totalId: 'total_penny' },
@@ -1205,10 +1211,10 @@
             for (let coin of coins) {
                 const qty = parseFloat(document.getElementById(`coin_${coin.id}`).value) || 0;
                 const total = qty * coin.value;
-                document.getElementById(coin.totalId).innerText = `$${total.toFixed(2)}`;
+                document.getElementById(coin.totalId).innerText = formatMoney(total);
                 coinSum += total;
             }
-            document.getElementById('coinTotal').innerText = `$${coinSum.toFixed(2)}`;
+            document.getElementById('coinTotal').innerText = formatMoney(coinSum);
 
             const bills = [
                 { id: '1', value: 1.00, totalId: 'total_bill1' },
@@ -1222,30 +1228,20 @@
             for (let bill of bills) {
                 const qty = parseFloat(document.getElementById(`bill_${bill.id}`).value) || 0;
                 const total = qty * bill.value;
-                document.getElementById(bill.totalId).innerText = `$${total.toFixed(2)}`;
+                document.getElementById(bill.totalId).innerText = formatMoney(total);
                 billSum += total;
             }
-            document.getElementById('billTotal').innerText = `$${billSum.toFixed(2)}`;
+            document.getElementById('billTotal').innerText = formatMoney(billSum);
             const totalCash = coinSum + billSum;
-            document.getElementById('totalCashValue').innerText = `$${totalCash.toFixed(2)}`;
+            document.getElementById('totalCashValue').innerText = formatMoney(totalCash);
         }
 
-        // Attach event listeners to money counter inputs
         function initMoneyCounter() {
             const coinInputs = document.querySelectorAll('.coin-input, .bill-input');
             coinInputs.forEach(inp => {
                 inp.addEventListener('input', updateMoneyCounterTotals);
             });
         }
-
-        // Override openModal to also refresh money counter when that modal is opened
-        const originalOpenModal = openModal;
-        window.openModal = function(id) {
-            originalOpenModal(id);
-            if (id === 'moneyCounterModal') {
-                setTimeout(updateMoneyCounterTotals, 50);
-            }
-        };
 
         // Keyboard support for calculator
         document.addEventListener('keydown', function(e) {
