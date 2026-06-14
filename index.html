@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Budget Tracker – with Money Counter</title>
+    <title>Budget Tracker – with Money Counter & Subscriptions</title>
 
-    <!-- Custom Neon Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111116'/><circle cx='50' cy='50' r='30' stroke='%2300f3ff' stroke-width='8' fill='none'/><circle cx='50' cy='50' r='15' fill='%23ff00e6'/></svg>">
 
     <meta name="theme-color" content="#00f3ff">
-    <meta name="description" content="Personal finance – flat list, manual groups, and a built‑in money counter.">
+    <meta name="description" content="Personal finance – flat list, manual groups, built‑in money counter, and recurring payments.">
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
@@ -228,7 +227,6 @@
         .category-tag span { cursor: pointer; color: var(--pink); font-weight: bold; }
         .category-input-group { display: flex; gap: 0.5rem; }
 
-        /* Group container (dropdown) - for manual groups only */
         .group-wrapper {
             background-color: var(--surface);
             border-radius: var(--radius);
@@ -351,7 +349,6 @@
             border-radius: 8px;
         }
 
-        /* Single transaction row */
         .single-transaction {
             background-color: var(--surface);
             border-radius: 14px;
@@ -457,6 +454,30 @@
             margin: 0;
             white-space: nowrap;
         }
+        
+        /* Inline Date Wrapper for Subscriptions */
+        .inline-date-wrapper {
+            display: none; 
+            align-items: center; 
+            gap: 0.5rem; 
+            background: var(--surface-light); 
+            padding: 0.2rem 0.8rem; 
+            border-radius: 40px; 
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .inline-date-wrapper input[type="date"] {
+            padding: 0;
+            width: auto;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            font-size: 0.85rem;
+            color: var(--teal);
+        }
+        .inline-date-wrapper input[type="date"]:focus {
+            box-shadow: none;
+        }
+
         .btn-cancel-edit {
             display: none;
             border-color: rgba(255, 0, 85, 0.35) !important;
@@ -464,7 +485,6 @@
             white-space: nowrap;
         }
 
-        /* Modal styles (shared) */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -513,7 +533,6 @@
             color: var(--pink);
         }
 
-        /* Money counter specific */
         .money-counter-grid {
             display: flex;
             flex-direction: column;
@@ -652,6 +671,135 @@
             .group-toggle label { font-size: 0.75rem; white-space: normal; }
             .counter-table input { width: 70px; }
         }
+
+        /* ===== LIGHT MODE ===== */
+        body.light-mode {
+            --bg-dark: #f0f4fb;
+            --surface: #ffffff;
+            --surface-light: #e4eaf5;
+            --text-main: #1a1a30;
+            --text-muted: #6b7490;
+            --glow-teal: 0 0 12px rgba(0, 180, 200, 0.15);
+            --glow-pink: 0 0 12px rgba(200, 0, 180, 0.12);
+        }
+        body.light-mode .balance-showcase {
+            background: linear-gradient(145deg, #f0f4fb, #e4eaf5);
+            border-color: rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        body.light-mode .card {
+            border-color: rgba(0, 0, 0, 0.07);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode .collapsible-section {
+            border-color: rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode .btn-icon {
+            border-color: rgba(0, 0, 0, 0.09);
+        }
+        body.light-mode .btn-icon:hover {
+            background: rgba(0, 180, 200, 0.1);
+            border-color: var(--teal);
+        }
+        body.light-mode .group-wrapper {
+            border-color: rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode details.group-details > summary {
+            border-color: rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode details.group-details[open] > summary {
+            border-color: rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode .single-transaction {
+            border-color: rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode .single-transaction:hover {
+            border-color: rgba(0, 180, 200, 0.25);
+        }
+        body.light-mode .subitem-row {
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        body.light-mode .add-subitem input {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .add-subitem button {
+            color: #050508;
+        }
+        body.light-mode .modal-overlay {
+            background: rgba(180, 195, 220, 0.65);
+        }
+        body.light-mode .modal-content {
+            background: linear-gradient(145deg, #f4f7fc, #eaeff8);
+            border-color: rgba(0, 0, 0, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), var(--glow-pink);
+        }
+        body.light-mode .modal-close {
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--text-muted);
+        }
+        body.light-mode .modal-close:hover {
+            background: rgba(200, 0, 180, 0.12);
+            color: var(--pink);
+        }
+        body.light-mode .counter-section {
+            border: 1px solid rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode .counter-table th,
+        body.light-mode .counter-table td {
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        body.light-mode .counter-table input {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .counter-total-row {
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+        body.light-mode .money-summary {
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        body.light-mode textarea#jsonConsole {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode #calcDisplay {
+            background: rgba(0, 0, 0, 0.04);
+        }
+        body.light-mode .calculator {
+            border: 1px solid rgba(0, 0, 0, 0.07);
+        }
+        body.light-mode .calc-keys button {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        body.light-mode .calc-keys button:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .toast {
+            background: var(--surface);
+            border-color: rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .toast.toast-success { border-color: rgba(0, 180, 100, 0.4); }
+        body.light-mode .toast.toast-error   { border-color: rgba(200, 0, 50, 0.4); }
+        body.light-mode .toast.toast-warning { border-color: rgba(200, 140, 0, 0.4); }
+        body.light-mode .toast.toast-info    { border-color: rgba(0, 180, 200, 0.4); }
+        body.light-mode select#sortMode {
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .category-tag {
+            background: rgba(61, 90, 254, 0.08);
+        }
+        body.light-mode .group-toggle,
+        body.light-mode .inline-date-wrapper {
+            border: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        #themeToggleBtn {
+            font-size: 1.1rem;
+            padding: 0.6rem 0.75rem;
+            line-height: 1;
+        }
     </style>
 </head>
 <body>
@@ -663,14 +811,16 @@
             <h1>Budget Tracker</h1>
             <div class="data-controls">
                 <button class="btn-icon" onclick="toggleSection('categoryManager')">🏷️ Categories</button>
+                <button class="btn-icon" onclick="openModal('recurringModal')">🔁 Subscriptions</button>
                 <button class="btn-icon" onclick="exportData()">📥 Backup</button>
                 <label class="btn-icon file-input-label">
                     📤 Import
                     <input type="file" id="importFile" accept=".json" onchange="importData(event)">
                 </label>
                 <button class="btn-icon" onclick="openModal('jsonDataModal')">📊 Data Console</button>
-                <button class="btn-icon" onclick="openModal('calcModal')">🧮 Calculator</button>
-                <button class="btn-icon" onclick="openModal('moneyCounterModal')">💰 Money Counter</button>
+                <button class="btn-icon" onclick="openModal('calcModal')">🧮 Calc</button>
+                <button class="btn-icon" onclick="openModal('moneyCounterModal')">💰 Counter</button>
+                <button class="btn-icon" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle light / dark mode">🌙</button>
             </div>
         </div>
 
@@ -691,9 +841,17 @@
                     <div class="form-btn-row">
                         <div class="group-toggle">
                             <input type="checkbox" id="isGroupCheckbox">
-                            <label for="isGroupCheckbox">📁 Group purchase</label>
+                            <label for="isGroupCheckbox">📁 Group</label>
                         </div>
-                        <button type="submit" class="btn-add" id="submitBtn">➕ Save Transaction</button>
+                        <div class="group-toggle" id="recurringToggleContainer">
+                            <input type="checkbox" id="isRecurringCheckbox">
+                            <label for="isRecurringCheckbox">🔁 Repeat</label>
+                        </div>
+                        <div class="inline-date-wrapper" id="recurringDateWrapper">
+                            <span style="font-size:0.8rem; color:var(--text-muted);">Next:</span>
+                            <input type="date" id="recurringDateInput" title="Select next charge date">
+                        </div>
+                        <button type="submit" class="btn-add" id="submitBtn">➕ Save</button>
                         <button type="button" class="btn-icon btn-cancel-edit" id="cancelEditBtn" onclick="cancelEdit()">✕ Cancel Edit</button>
                     </div>
                     <input type="hidden" id="editIdInput">
@@ -720,14 +878,21 @@
         <div id="expenseList"></div>
     </div>
 
-    <!-- Money Counter Modal -->
+    <div id="recurringModal" class="modal-overlay" onclick="if(event.target===this)closeModal('recurringModal')">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeModal('recurringModal')">✕</button>
+            <h2 style="color: var(--teal); margin-bottom: 0.5rem;">Active Subscriptions</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">These will automatically be logged when you open the tracker after their scheduled date.</p>
+            <div id="recurringList" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+        </div>
+    </div>
+
     <div id="moneyCounterModal" class="modal-overlay" onclick="if(event.target===this)closeModal('moneyCounterModal')">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal('moneyCounterModal')">✕</button>
             <h2 style="color: var(--teal); margin-bottom: 0.5rem;">Money Counter</h2>
             <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">Enter quantities of coins and bills – totals update automatically.</p>
             <div class="money-counter-grid">
-                <!-- Coins -->
                 <div class="counter-section">
                     <h3>🪙 Coins</h3>
                     <table class="counter-table" id="coinTable">
@@ -746,7 +911,6 @@
                     <div class="counter-total-row">Coin total: <strong id="coinTotal">$0.00</strong></div>
                 </div>
 
-                <!-- Bills -->
                 <div class="counter-section">
                     <h3>💵 Bills</h3>
                     <table class="counter-table" id="billTable">
@@ -771,7 +935,6 @@
         </div>
     </div>
 
-    <!-- Data Console Modal -->
     <div id="jsonDataModal" class="modal-overlay" onclick="if(event.target===this)closeModal('jsonDataModal')">
         <div class="modal-content" style="max-width: 540px;">
             <button class="modal-close" onclick="closeModal('jsonDataModal')">✕</button>
@@ -785,7 +948,6 @@
         </div>
     </div>
 
-    <!-- Calculator Modal -->
     <div id="calcModal" class="modal-overlay" onclick="if(event.target===this)closeModal('calcModal')">
         <div class="modal-content" style="max-width: 360px;">
             <button class="modal-close" onclick="closeModal('calcModal')">✕</button>
@@ -804,10 +966,11 @@
     </div>
 
     <script>
-        // ---------- BUDGET TRACKER CORE (flat list + manual groups) ----------
+        // ---------- BUDGET TRACKER CORE ----------
         let appData = {
             categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'],
-            transactions: []
+            transactions: [],
+            recurring: []
         };
 
         const expenseForm = document.getElementById('expenseForm');
@@ -818,7 +981,6 @@
         const globalBalanceDisplay = document.getElementById('globalBalanceDisplay');
         const calcDisplay = document.getElementById('calcDisplay');
 
-        // Helper: format money with commas and 2 decimals
         function formatMoney(amount, showPlus = false) {
             const absAmount = Math.abs(amount);
             const formatted = absAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -833,10 +995,25 @@
             const dateObj = new Date(year, month-1, day);
             return dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
         }
+        
+        // Month Incrementation Helper with drift prevention
+        function addOneMonth(dateString, originalDay) {
+            let [y, m, d] = dateString.split('-').map(Number);
+            let nextM = m + 1;
+            let nextY = y;
+            if (nextM > 12) { nextM = 1; nextY++; }
+            let daysInNextMonth = new Date(nextY, nextM, 0).getDate();
+            // Fallback to d if originalDay wasn't saved 
+            let targetDay = originalDay || d; 
+            let nextD = Math.min(targetDay, daysInNextMonth);
+            return `${nextY}-${String(nextM).padStart(2, '0')}-${String(nextD).padStart(2, '0')}`;
+        }
+
         function computeGroupTotal(group) {
             if (!group.subItems) return 0;
             return group.subItems.reduce((sum, si) => sum + si.amount, 0);
         }
+
         function calculateGlobalBalance() {
             let total = 0;
             for (let t of appData.transactions) {
@@ -850,8 +1027,10 @@
             else globalBalanceDisplay.classList.add('val-neutral');
         }
 
+        // Initialize App
         dateInput.valueAsDate = new Date();
         loadLocalData();
+        checkRecurringPayments();
         renderUI();
 
         function renderUI() {
@@ -877,6 +1056,7 @@
             if (id === 'jsonDataModal') updateDevConsole();
             if (id === 'calcModal') setTimeout(() => calcDisplay.focus(), 50);
             if (id === 'moneyCounterModal') updateMoneyCounterTotals();
+            if (id === 'recurringModal') renderRecurring();
         }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -946,11 +1126,38 @@
             renderUI();
         }
 
-        // Transactions
+        // Checkbox Toggle logic
+        document.getElementById('isRecurringCheckbox').addEventListener('change', (e) => {
+            const dateWrap = document.getElementById('recurringDateWrapper');
+            if (e.target.checked) {
+                dateWrap.style.display = 'inline-flex';
+                const transDate = document.getElementById('dateInput').value;
+                if (transDate) {
+                    document.getElementById('recurringDateInput').value = addOneMonth(transDate, parseInt(transDate.split('-')[2]));
+                }
+            } else {
+                dateWrap.style.display = 'none';
+            }
+        });
+
+        document.getElementById('isGroupCheckbox').addEventListener('change', (e) => {
+            const recCont = document.getElementById('recurringToggleContainer');
+            const recWrap = document.getElementById('recurringDateWrapper');
+            if (e.target.checked) {
+                recCont.style.display = 'none';
+                recWrap.style.display = 'none';
+            } else {
+                recCont.style.display = 'inline-flex';
+                if (document.getElementById('isRecurringCheckbox').checked) recWrap.style.display = 'inline-flex';
+            }
+        });
+
+        // Transactions Submission
         expenseForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const editId = document.getElementById('editIdInput').value;
             const isGroup = document.getElementById('isGroupCheckbox').checked;
+            const isRecurring = document.getElementById('isRecurringCheckbox') && document.getElementById('isRecurringCheckbox').checked;
             const date = document.getElementById('dateInput').value;
             const title = document.getElementById('itemInput').value.trim();
             if (!title) { showToast('Title required', 'error'); return; }
@@ -978,14 +1185,99 @@
             } else {
                 if (isNaN(amount)) { showToast('Enter a valid amount', 'error'); return; }
                 appData.transactions.push({ id: Date.now(), date, item: title, amount, category, isGroup: false });
-                showToast(`"${title}" added`, 'success');
+                
+                // Add to recurring templates
+                if (isRecurring) {
+                    const chosenNextDate = document.getElementById('recurringDateInput').value;
+                    if (!chosenNextDate) { showToast('Select a valid repeat date', 'error'); return; }
+                    
+                    appData.recurring.push({
+                        id: Date.now() + 1,
+                        item: title,
+                        amount: amount,
+                        category: category,
+                        nextDate: chosenNextDate,
+                        repeatDay: parseInt(chosenNextDate.split('-')[2]) // Keeps the original day for anti-drift
+                    });
+                    showToast(`Saved & repeating on ${formatDate(chosenNextDate)}`, 'success');
+                } else {
+                    showToast(`"${title}" added`, 'success');
+                }
             }
+            
             expenseForm.reset();
             dateInput.valueAsDate = new Date();
             document.getElementById('isGroupCheckbox').checked = false;
+            document.getElementById('recurringToggleContainer').style.display = 'inline-flex';
+            document.getElementById('recurringDateWrapper').style.display = 'none';
+            if (document.getElementById('isRecurringCheckbox')) document.getElementById('isRecurringCheckbox').checked = false;
             document.getElementById('amountInput').value = '';
             renderUI();
         });
+
+        // Recurring Systems Logic
+        function checkRecurringPayments() {
+            if (!appData.recurring) appData.recurring = [];
+            const todayStr = new Date().toISOString().split('T')[0];
+            let addedCount = 0;
+
+            appData.recurring.forEach(rec => {
+                // Legacy support just in case
+                if (!rec.repeatDay && rec.nextDate) rec.repeatDay = parseInt(rec.nextDate.split('-')[2]);
+
+                while (rec.nextDate <= todayStr) {
+                    appData.transactions.push({
+                        id: Date.now() + Math.floor(Math.random() * 10000),
+                        date: rec.nextDate,
+                        item: rec.item,
+                        amount: rec.amount,
+                        category: rec.category,
+                        isGroup: false
+                    });
+                    rec.nextDate = addOneMonth(rec.nextDate, rec.repeatDay);
+                    addedCount++;
+                }
+            });
+
+            if (addedCount > 0) {
+                setTimeout(() => showToast(`Added ${addedCount} scheduled recurring payment(s)`, 'info'), 600);
+            }
+        }
+
+        function renderRecurring() {
+            const container = document.getElementById('recurringList');
+            container.innerHTML = '';
+            if (!appData.recurring || appData.recurring.length === 0) {
+                container.innerHTML = '<div style="color:var(--text-muted); text-align:center; padding: 2rem;">No active subscriptions.</div>';
+                return;
+            }
+            appData.recurring.forEach(rec => {
+                container.innerHTML += `
+                    <div class="single-transaction" style="margin-bottom: 0;">
+                        <div class="single-info">
+                            <div class="single-title">
+                                <span>${escapeHtml(rec.item)}</span>
+                                <span class="single-badge">${escapeHtml(rec.category || 'None')}</span>
+                            </div>
+                            <div class="single-date" style="color: var(--teal);">Next Charge: 📅 ${formatDate(rec.nextDate)}</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <span class="single-amount ${rec.amount >= 0 ? 'val-positive' : 'val-negative'}">${formatMoney(rec.amount, true)}</span>
+                            <button class="action-icon" style="color: var(--red);" onclick="deleteRecurring(${rec.id})">✕ Cancel</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteRecurring(id) {
+            if(confirm("Stop this monthly payment? (Past transactions are kept)")) {
+                appData.recurring = appData.recurring.filter(r => r.id !== id);
+                renderRecurring();
+                saveLocalData();
+                showToast('Subscription cancelled', 'success');
+            }
+        }
 
         function editTransaction(id) {
             const t = appData.transactions.find(x => x.id === id);
@@ -996,15 +1288,18 @@
                 document.getElementById('amountInput').value = t.amount;
                 categorySelect.value = t.category;
                 document.getElementById('isGroupCheckbox').checked = false;
-                document.getElementById('submitBtn').innerHTML = '🔄 Update Transaction';
+                document.getElementById('recurringToggleContainer').style.display = 'none'; 
+                document.getElementById('recurringDateWrapper').style.display = 'none'; 
+                document.getElementById('submitBtn').innerHTML = '🔄 Update';
                 document.getElementById('cancelEditBtn').style.display = 'flex';
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
         function cancelEdit() {
             document.getElementById('editIdInput').value = '';
-            document.getElementById('submitBtn').innerHTML = '➕ Save Transaction';
+            document.getElementById('submitBtn').innerHTML = '➕ Save';
             document.getElementById('cancelEditBtn').style.display = 'none';
+            document.getElementById('recurringToggleContainer').style.display = 'inline-flex';
             expenseForm.reset();
             dateInput.valueAsDate = new Date();
             document.getElementById('isGroupCheckbox').checked = false;
@@ -1161,12 +1456,21 @@
         // Data persistence
         function updateDevConsole() { jsonConsole.value = JSON.stringify(appData, null, 4); }
         function applyJson() {
-            try { const p = JSON.parse(jsonConsole.value); if(p.categories && p.transactions) { appData = p; renderUI(); closeModal('jsonDataModal'); showToast('Data applied', 'success'); } else throw new Error(); } catch(e) { showToast('Invalid JSON', 'error'); }
+            try { 
+                const p = JSON.parse(jsonConsole.value); 
+                if(p.categories && p.transactions) { 
+                    appData = p; 
+                    if (!appData.recurring) appData.recurring = [];
+                    renderUI(); 
+                    closeModal('jsonDataModal'); 
+                    showToast('Data applied', 'success'); 
+                } else throw new Error(); 
+            } catch(e) { showToast('Invalid JSON', 'error'); }
         }
         function resetToDefault() {
             const btn = document.getElementById('resetDefaultBtn');
             if (btn.dataset.confirming) {
-                appData = { categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'], transactions: [] };
+                appData = { categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'], transactions: [], recurring: [] };
                 renderUI(); closeModal('jsonDataModal'); showToast('Reset to default', 'success');
             } else {
                 btn.dataset.confirming = 'true';
@@ -1185,7 +1489,15 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
-                try { const imported = JSON.parse(e.target.result); if(imported.categories && imported.transactions) { appData = imported; renderUI(); showToast('Import successful', 'success'); } else showToast('Invalid format', 'error'); } catch(err) { showToast('Error reading file', 'error'); }
+                try { 
+                    const imported = JSON.parse(e.target.result); 
+                    if(imported.categories && imported.transactions) { 
+                        appData = imported; 
+                        if(!appData.recurring) appData.recurring = [];
+                        renderUI(); 
+                        showToast('Import successful', 'success'); 
+                    } else showToast('Invalid format', 'error'); 
+                } catch(err) { showToast('Error reading file', 'error'); }
                 event.target.value = "";
             };
             reader.readAsText(file);
@@ -1193,11 +1505,33 @@
         function saveLocalData() { localStorage.setItem('budgetProData', JSON.stringify(appData)); }
         function loadLocalData() {
             const stored = localStorage.getItem('budgetProData');
-            if (stored) { try { appData = JSON.parse(stored); if (!appData.categories.includes('🧾 Tax')) appData.categories.push('🧾 Tax'); } catch(e) {} }
+            if (stored) { 
+                try { 
+                    appData = JSON.parse(stored); 
+                    if (!appData.categories.includes('🧾 Tax')) appData.categories.push('🧾 Tax');
+                    if (!appData.recurring) appData.recurring = []; 
+                } catch(e) {} 
+            }
         }
         function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
 
-        // ---------- MONEY COUNTER LOGIC with thousands separator ----------
+        // ---------- THEME TOGGLE ----------
+        function toggleTheme() {
+            const isLight = document.body.classList.toggle('light-mode');
+            document.getElementById('themeToggleBtn').textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('budgetTheme', isLight ? 'light' : 'dark');
+            showToast(isLight ? 'Light mode on' : 'Dark mode on', 'info');
+        }
+        function loadTheme() {
+            if (localStorage.getItem('budgetTheme') === 'light') {
+                document.body.classList.add('light-mode');
+                const btn = document.getElementById('themeToggleBtn');
+                if (btn) btn.textContent = '☀️';
+            }
+        }
+        loadTheme();
+
+        // ---------- MONEY COUNTER LOGIC ----------
         function updateMoneyCounterTotals() {
             const coins = [
                 { id: 'penny', value: 0.01, totalId: 'total_penny' },
@@ -1243,15 +1577,16 @@
             });
         }
 
-        // Keyboard support for calculator
         document.addEventListener('keydown', function(e) {
             const calcModal = document.getElementById('calcModal');
             const isCalcOpen = calcModal.classList.contains('active');
             const dataModal = document.getElementById('jsonDataModal');
             const isDataOpen = dataModal.classList.contains('active');
+            const recModal = document.getElementById('recurringModal');
             if (e.key === 'Escape') {
                 if (isCalcOpen) closeModal('calcModal');
                 if (isDataOpen) closeModal('jsonDataModal');
+                if (recModal.classList.contains('active')) closeModal('recurringModal');
                 if (document.getElementById('moneyCounterModal').classList.contains('active')) closeModal('moneyCounterModal');
                 return;
             }
