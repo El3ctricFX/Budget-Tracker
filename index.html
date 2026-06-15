@@ -765,15 +765,32 @@
         }
         body.light-mode #calcDisplay {
             background: rgba(0, 0, 0, 0.04);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.1);
         }
         body.light-mode .calculator {
             border: 1px solid rgba(0, 0, 0, 0.07);
+            background: var(--surface);
         }
         body.light-mode .calc-keys button {
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.08);
         }
         body.light-mode .calc-keys button:hover {
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.12);
+        }
+        body.light-mode .calc-keys .op {
+            color: #0077aa;
+            background: rgba(0, 120, 180, 0.1);
+            border-color: rgba(0, 120, 180, 0.2);
+        }
+        body.light-mode .calc-keys .op:hover {
+            background: rgba(0, 120, 180, 0.18);
+        }
+        body.light-mode .calc-keys .eq {
+            color: white;
+            border: none;
         }
         body.light-mode .toast {
             background: var(--surface);
