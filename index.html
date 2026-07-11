@@ -835,8 +835,23 @@
                     <input type="file" id="importFile" accept=".json" onchange="importData(event)">
                 </label>
                 <button class="btn-icon" onclick="openModal('jsonDataModal')">⚙️</button>
-                <button class="btn-icon" onclick="openModal('calcModal')">🧮 Calc</button>
+                <button class="btn-icon" onclick="openModal('calcModal')" title="Calculator" style="padding: 0.6rem 0.8rem;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="8" y1="10.5" x2="8" y2="10.5"></line>
+                        <line x1="12" y1="10.5" x2="12" y2="10.5"></line>
+                        <line x1="16" y1="10.5" x2="16" y2="10.5"></line>
+                        <line x1="8" y1="14.5" x2="8" y2="14.5"></line>
+                        <line x1="12" y1="14.5" x2="12" y2="14.5"></line>
+                        <line x1="16" y1="14.5" x2="16" y2="14.5"></line>
+                        <line x1="8" y1="18.5" x2="8" y2="18.5"></line>
+                        <line x1="12" y1="18.5" x2="12" y2="18.5"></line>
+                        <line x1="16" y1="18.5" x2="16" y2="18.5"></line>
+                    </svg>
+                </button>
                 <button class="btn-icon" onclick="openModal('moneyCounterModal')">💰 Counter</button>
+                <button class="btn-icon" onclick="openModal('wishlistModal')" title="Stuff I Want to Buy">🛍️</button>
                 <button class="btn-icon" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle light / dark mode">🌙</button>
             </div>
         </div>
@@ -982,12 +997,33 @@
         </div>
     </div>
 
+    <div id="wishlistModal" class="modal-overlay" onclick="if(event.target===this)closeModal('wishlistModal')">
+        <div class="modal-content" style="max-width: 480px;">
+            <button class="modal-close" onclick="closeModal('wishlistModal')">✕</button>
+            <h2 style="color: var(--teal); margin-bottom: 0.5rem;">🛍️ Stuff I Want to Buy</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">A simple wishlist, separate from your transactions.</p>
+            <div class="category-input-group" style="align-items: stretch;">
+                <input type="text" id="wishlistNameInput" placeholder="Item name">
+                <input type="text" inputmode="decimal" id="wishlistPriceInput" placeholder="e.g. 300 or 300+" style="max-width: 150px;">
+            </div>
+            <div class="category-input-group" style="align-items: stretch; margin-top: 0.5rem;">
+                <input type="url" id="wishlistLinkInput" placeholder="Link (optional)">
+                <button type="button" class="btn-action" onclick="addWishlistItem()">➕ Add</button>
+            </div>
+            <div id="wishlistList" style="display:flex; flex-direction:column; gap:0.5rem; margin-top: 1.25rem; max-height: 340px; overflow-y: auto;"></div>
+            <div class="counter-total-row" style="margin-top: 1rem; justify-content: flex-end; gap: 0.5rem;">
+                Wishlist total: <strong id="wishlistTotal" style="color: var(--teal);">$0.00</strong>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ---------- BUDGET TRACKER CORE ----------
         let appData = {
             categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'],
             transactions: [],
-            recurring: []
+            recurring: [],
+            wishlist: []
         };
 
         const expenseForm = document.getElementById('expenseForm');
@@ -1074,6 +1110,7 @@
             if (id === 'calcModal') setTimeout(() => calcDisplay.focus(), 50);
             if (id === 'moneyCounterModal') updateMoneyCounterTotals();
             if (id === 'recurringModal') renderRecurring();
+            if (id === 'wishlistModal') renderWishlist();
         }
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -1478,6 +1515,7 @@
                 if(p.categories && p.transactions) { 
                     appData = p; 
                     if (!appData.recurring) appData.recurring = [];
+                    if (!appData.wishlist) appData.wishlist = [];
                     renderUI(); 
                     closeModal('jsonDataModal'); 
                     showToast('Data applied', 'success'); 
@@ -1487,7 +1525,7 @@
         function resetToDefault() {
             const btn = document.getElementById('resetDefaultBtn');
             if (btn.dataset.confirming) {
-                appData = { categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'], transactions: [], recurring: [] };
+                appData = { categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'], transactions: [], recurring: [], wishlist: [] };
                 renderUI(); closeModal('jsonDataModal'); showToast('Reset to default', 'success');
             } else {
                 btn.dataset.confirming = 'true';
@@ -1511,6 +1549,7 @@
                     if(imported.categories && imported.transactions) { 
                         appData = imported; 
                         if(!appData.recurring) appData.recurring = [];
+                        if(!appData.wishlist) appData.wishlist = [];
                         renderUI(); 
                         showToast('Import successful', 'success'); 
                     } else showToast('Invalid format', 'error'); 
@@ -1527,6 +1566,7 @@
                     appData = JSON.parse(stored); 
                     if (!appData.categories.includes('🧾 Tax')) appData.categories.push('🧾 Tax');
                     if (!appData.recurring) appData.recurring = []; 
+                    if (!appData.wishlist) appData.wishlist = [];
                 } catch(e) {} 
             }
         }
@@ -1605,6 +1645,7 @@
                 if (isDataOpen) closeModal('jsonDataModal');
                 if (recModal.classList.contains('active')) closeModal('recurringModal');
                 if (document.getElementById('moneyCounterModal').classList.contains('active')) closeModal('moneyCounterModal');
+                if (document.getElementById('wishlistModal').classList.contains('active')) closeModal('wishlistModal');
                 return;
             }
             if (!isCalcOpen) return;
@@ -1623,6 +1664,100 @@
         });
 
         initMoneyCounter();
+
+        // ---------- WISHLIST LOGIC ----------
+        // Parses a price string like "300", "300+", "$300+" into { value, isEstimate }
+        function parseWishlistPrice(raw) {
+            const str = String(raw).trim();
+            const isEstimate = str.includes('+');
+            const numMatch = str.replace(/[^0-9.]/g, '');
+            const value = parseFloat(numMatch);
+            return { value: isNaN(value) ? NaN : value, isEstimate };
+        }
+
+        function formatWishlistPrice(value, isEstimate) {
+            return formatMoney(value) + (isEstimate ? '+' : '');
+        }
+
+        function normalizeWishlistUrl(raw) {
+            const str = raw.trim();
+            if (!str) return '';
+            if (/^https?:\/\//i.test(str)) return str;
+            return 'https://' + str;
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlistList');
+            container.innerHTML = '';
+            let total = 0;
+            let totalIsEstimate = false;
+
+            if (!appData.wishlist || appData.wishlist.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.85rem; text-align:center; padding: 1rem 0;">Nothing on your wishlist yet.</p>';
+            } else {
+                for (const item of appData.wishlist) {
+                    total += item.price;
+                    if (item.isEstimate) totalIsEstimate = true;
+                    const row = document.createElement('div');
+                    row.className = 'single-transaction';
+                    const nameHtml = item.link
+                        ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" style="color: var(--teal); text-decoration: none;">${escapeHtml(item.name)} 🔗</a>`
+                        : `<span>${escapeHtml(item.name)}</span>`;
+                    row.innerHTML = `
+                        <div class="single-info">
+                            <div class="single-title">${nameHtml}</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <span class="single-amount val-neutral">${formatWishlistPrice(item.price, item.isEstimate)}</span>
+                            <div class="item-actions">
+                                <button class="action-icon" onclick="deleteWishlistItem(${item.id})">✕</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                }
+            }
+            document.getElementById('wishlistTotal').innerText = formatWishlistPrice(total, totalIsEstimate);
+        }
+
+        function addWishlistItem() {
+            const nameInput = document.getElementById('wishlistNameInput');
+            const priceInput = document.getElementById('wishlistPriceInput');
+            const linkInput = document.getElementById('wishlistLinkInput');
+            const name = nameInput.value.trim();
+            const { value: price, isEstimate } = parseWishlistPrice(priceInput.value);
+            const link = normalizeWishlistUrl(linkInput.value);
+
+            if (!name) { showToast('Enter an item name', 'error'); return; }
+            if (isNaN(price) || price < 0) { showToast('Enter a valid price, e.g. 300 or 300+', 'error'); return; }
+
+            if (!appData.wishlist) appData.wishlist = [];
+            appData.wishlist.push({ id: Date.now(), name, price, isEstimate, link });
+            saveLocalData();
+            renderWishlist();
+            nameInput.value = '';
+            priceInput.value = '';
+            linkInput.value = '';
+            nameInput.focus();
+            showToast(`Added "${name}" to wishlist`, 'success');
+        }
+
+        function deleteWishlistItem(id) {
+            appData.wishlist = appData.wishlist.filter(i => i.id !== id);
+            saveLocalData();
+            renderWishlist();
+            showToast('Removed from wishlist', 'success');
+        }
+
+        document.getElementById('wishlistPriceInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); document.getElementById('wishlistLinkInput').focus(); }
+        });
+        document.getElementById('wishlistLinkInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addWishlistItem();
+        });
+        document.getElementById('wishlistNameInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); document.getElementById('wishlistPriceInput').focus(); }
+        });
     </script>
 </body>
 </html>
