@@ -57,6 +57,24 @@
         .list-controls h3 { font-size:1.15rem; font-weight:700; margin-right:auto; color:var(--text-main) !important; }
         #searchInput { width:auto; flex:1 1 140px; max-width:240px; padding:.55rem .9rem; }
         select#sortMode { width:auto; padding:.55rem .9rem; font-weight:600; font-size:.9rem; }
+
+        /* Compact month navigator + sort row */
+        .controls-row { display:flex; align-items:center; gap:.5rem; flex:0 1 auto; min-width:0; margin-left:auto; }
+        .month-nav { display:inline-flex; align-items:center; gap:.15rem; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:.2rem .25rem; height:36px; }
+        .mn-arrow { background:none; min-width:26px; min-height:26px !important; width:26px; height:26px; padding:0; border-radius:50%; color:var(--text-muted); font-size:1.05rem; line-height:1; display:flex; align-items:center; justify-content:center; }
+        .mn-arrow:hover { background:var(--surface-light); color:var(--text-main); }
+        .mn-label { font-size:.82rem; font-weight:700; color:var(--text-main); padding:0 .35rem; min-width:74px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .mn-all { background:none; color:var(--text-muted); font-size:.72rem; font-weight:700; padding:.25rem .5rem; min-height:26px !important; border-radius:999px; margin-left:.1rem; }
+        .mn-all:hover { background:var(--surface-light); color:var(--text-main); }
+        .mn-all.active { background:var(--teal); color:var(--on-accent); }
+        .month-nav.showing-all .mn-label { color:var(--text-muted); }
+
+        @media (max-width:800px) {
+            .controls-row { flex:1 1 100%; margin-left:0; justify-content:flex-end; }
+            .month-nav { flex:1 1 auto; min-width:0; }
+            .mn-label { flex:1 1 auto; min-width:0; }
+            select#sortMode { flex:0 0 auto; }
+        }
         .date-head { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); margin:1.1rem .25rem .45rem; }
         .date-head:first-child { margin-top:.2rem; }
         .single-transaction { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.8rem 1rem; margin-bottom:.45rem; display:flex; justify-content:space-between; align-items:center; gap:.6rem; }
@@ -118,7 +136,7 @@
             .data-controls { display:none; }
             .layout { display:block; } .col-left { position:static; margin-bottom:1rem; }
             .balance-amount { font-size:2.4rem; }
-            .list-controls h3 { flex-basis:100%; } #searchInput { flex:1 1 0; min-width:0; max-width:none; } select#sortMode { flex:0 0 auto; }
+            #searchInput { flex:1 1 100%; min-width:0; max-width:none; }
             input, select, textarea { min-height:46px; } button { min-height:44px; }
             .toast-container { top:auto; bottom:calc(5.8rem + env(safe-area-inset-bottom)); left:.8rem; right:.8rem; } .toast { width:100%; }
             .modal-overlay { align-items:flex-end; }
@@ -152,6 +170,75 @@
         .auth-link { background:none; color:var(--teal); font-size:.78rem; padding:.3rem 0; min-height:0; }
         .auth-or { display:flex; align-items:center; gap:.6rem; color:var(--text-muted); font-size:.75rem; margin:.9rem 0; } .auth-or::before, .auth-or::after { content:''; flex:1; height:1px; background:var(--line); }
         .auth-note { color:var(--text-muted); font-size:.74rem; text-align:center; margin-top:.7rem; line-height:1.45; }
+
+        /* Compact transaction log + read-only / edit mode */
+        .list-title-row { display:flex; align-items:center; gap:.6rem; margin-right:auto; }
+        .list-title-row h3 { margin:0 !important; }
+        #editModeBtn.on { background:var(--teal); color:var(--on-accent); border-color:var(--teal); }
+        .single-transaction { padding:.6rem .85rem; gap:.6rem; }
+        .single-name { font-weight:600; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .single-meta { display:flex; align-items:center; gap:.45rem; margin-top:.2rem; min-width:0; font-size:.74rem; color:var(--text-muted); }
+        .single-meta .single-badge, .single-meta .group-cat { max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .row-right { display:flex; align-items:center; gap:.3rem; flex:none; }
+        .single-amount, .group-total { font-size:.95rem; }
+        .item-actions, .group-actions, .subitem-actions { display:none; }
+        #expenseList.editing .item-actions, #expenseList.editing .group-actions, #expenseList.editing .subitem-actions { display:flex; }
+        .action-icon, .group-actions button, .subitem-actions button { min-width:34px; min-height:34px !important; padding:.3rem; }
+        #expenseList.editing .single-transaction, #expenseList.editing .group-details { border-color:var(--teal); border-style:dashed; }
+        .group-details summary { display:flex; align-items:center; gap:.55rem; padding:.6rem .85rem; }
+        .group-main { flex:1; min-width:0; }
+        .group-title { display:block; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .chev { flex:none; color:var(--text-muted); font-size:.8rem; transition:transform .15s; width:.8rem; }
+        .group-details[open] .chev { transform:rotate(90deg); }
+        .item-list { padding:.1rem .85rem .6rem; }
+        .subitem-row { padding:.4rem 0 .4rem .9rem; font-size:.9rem; }
+        .subitem-row:last-of-type { border-bottom:none; }
+        .subitem-name { min-width:0; overflow-wrap:anywhere; color:var(--text-main); }
+        .add-subitem { display:none; } #expenseList.editing .add-subitem { display:flex; }
+        .empty-sub { color:var(--text-muted); font-size:.82rem; padding:.4rem 0 .4rem .9rem; }
+        @media (max-width:800px) { .list-title-row { flex-basis:100%; justify-content:space-between; } }
+
+        .ge-label { display:block; font-size:.75rem; font-weight:600; color:var(--text-muted); margin:.9rem 0 .35rem; }
+        .ge-hint { font-weight:400; opacity:.8; margin-left:.3rem; }
+        .ge-two { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; } .ge-two .ge-label:first-child { margin-top:.9rem; }
+        .ge-row { display:flex; gap:.4rem; align-items:center; margin-bottom:.45rem; }
+        .ge-row input[type=text] { flex:1; min-width:0; padding:.6rem .75rem; }
+        .ge-row .ge-amt { flex:0 0 84px; width:84px; padding:.6rem .5rem; text-align:right; }
+        .ge-sign { flex:none; width:38px; min-width:38px; padding:0; font-size:1.2rem; border-radius:10px; }
+        .ge-sign.neg { background:rgba(255,107,129,.15); color:var(--red); } .ge-sign.pos { background:rgba(61,220,151,.15); color:var(--green); }
+        .ge-del { flex:none; width:34px; min-width:34px; padding:0; background:none; color:var(--text-muted); }
+        .ge-total { display:flex; justify-content:space-between; padding:.7rem .2rem; border-top:1px solid var(--line); margin-top:.5rem; font-size:.95rem; }
+        .ge-actions { display:flex; gap:.5rem; align-items:center; margin-top:.4rem; }
+        .ge-actions .btn-add { flex:1; } .ge-cancel { background:var(--surface-light); } .ge-delete { background:none; color:var(--red); padding-left:.3rem; padding-right:.6rem; }
+        .subitem-actions, .add-subitem { display:none !important; }
+
+        /* ===== Transaction cards v2 ===== */
+        #expenseList .single-transaction, #expenseList .group-details { background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 2px rgba(0,0,0,.08); display:block; padding:0; margin:0; overflow:hidden; }
+        #expenseList .single-transaction { padding:.8rem .9rem; }
+        #expenseList .group-wrapper, #expenseList .single-transaction { margin-bottom:.6rem; }
+        #expenseList .group-details summary.tx-summary { display:block; padding:.8rem .9rem; }
+        .tx-main { display:flex; align-items:center; gap:.8rem; }
+        .tx-tile { flex:none; width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; background:var(--surface-light); }
+        .tx-tile.exp { background:rgba(255,107,129,.13); } .tx-tile.inc { background:rgba(61,220,151,.15); } .tx-tile.grp { background:rgba(155,140,255,.16); }
+        .tx-info { flex:1; min-width:0; }
+        .tx-name { font-size:1rem; font-weight:700; letter-spacing:-.01em; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .tx-sub { display:flex; align-items:center; gap:.5rem; margin-top:.3rem; min-height:1.2rem; }
+        .tx-pill { font-size:.7rem; font-weight:700; letter-spacing:.02em; padding:.16rem .6rem; border-radius:999px; background:rgba(78,224,200,.13); color:var(--teal); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        body.light-mode .tx-pill { background:rgba(15,157,138,.12); }
+        .tx-count { font-size:.74rem; color:var(--text-muted); white-space:nowrap; }
+        .tx-right { flex:none; text-align:right; }
+        .tx-amt { font-size:1.08rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.01em; white-space:nowrap; }
+        .tx-date { font-size:.74rem; color:var(--text-muted); margin-top:.28rem; white-space:nowrap; }
+        .tx-actions { display:none; gap:.5rem; margin-top:.7rem; padding-top:.7rem; border-top:1px dashed var(--line); }
+        #expenseList.editing .tx-actions { display:flex; }
+        .tx-actions button { flex:1; background:var(--surface-light); font-size:.85rem; padding:.5rem; min-height:40px; border-radius:12px; }
+        .tx-actions button.del { color:var(--red); flex:0 0 auto; padding:.5rem 1rem; }
+        #expenseList .chev { margin-left:-.2rem; }
+        #expenseList .item-list { padding:.1rem .9rem .7rem; }
+        #expenseList .subitem-row { padding:.5rem 0 .5rem calc(44px + .8rem); font-size:.92rem; }
+        #expenseList .empty-sub { padding-left:calc(44px + .8rem); }
+        #expenseList .date-head { margin:1.2rem .3rem .55rem; }
+        .search-info { font-size:.8rem; color:var(--text-muted); margin:.2rem .3rem .5rem; } .search-info:empty { display:none; }
 </style>
 </head>
 <body>
@@ -244,13 +331,23 @@
 
         </div><div class="col-right">
         <div class="list-controls">
-            <h3 style="font-size: 1.2rem; color: var(--text-muted);">Transactions</h3>
-            <input type="search" id="searchInput" placeholder="🔍 Search" oninput="renderTransactions()">
-            <select id="sortMode" onchange="renderTransactions()">
-                <option value="date">📅 Sort by Date</option>
-                <option value="category">🏷️ Sort by Category</option>
-            </select>
+            <div class="list-title-row"><h3 style="font-size: 1.2rem; color: var(--text-muted);">Transactions</h3>
+                <button class="btn-icon" id="editModeBtn" onclick="toggleEditMode()" aria-pressed="false">✏️ Edit</button></div>
+            <input type="search" id="searchInput" placeholder="🔍 Name, “dec 9”, $…" oninput="renderTransactions()">
+            <div class="controls-row">
+                <div class="month-nav" id="monthNav">
+                    <button type="button" class="mn-arrow" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
+                    <span class="mn-label" id="monthLabel">All</span>
+                    <button type="button" class="mn-arrow" onclick="shiftMonth(1)" aria-label="Next month">›</button>
+                    <button type="button" class="mn-all" onclick="setMonthFilter('all')" title="Show all months">All</button>
+                </div>
+                <select id="sortMode" onchange="renderTransactions()">
+                    <option value="date">📅 Date</option>
+                    <option value="category">🏷️ Category</option>
+                </select>
+            </div>
         </div>
+        <div id="searchInfo" class="search-info"></div>
         <div id="expenseList"></div>
         </div></div>
     </div>
@@ -323,9 +420,35 @@
 
             <div id="syncDoneBox" style="display:none;">
                 <div class="menu-item" style="cursor:default;"><b>✅</b><span id="doneEmail">Signed in<small id="doneStatus"></small></span></div>
+                <div id="syncMeta" style="font-size:.72rem;color:var(--text-muted);text-align:center;margin:.4rem 0 .7rem;"></div>
                 <button class="menu-item" onclick="budgetSync.syncSoon();showToast('Syncing…','info')"><b>🔄</b><span>Sync now<small>Normally automatic</small></span></button>
+                <button class="menu-item" onclick="showSyncConflicts()"><b>🔀</b><span>View changes<small id="conflictSummary">What merged from another device</small></span></button>
                 <button class="menu-item" onclick="syncOut(false)"><b>🚪</b><span>Sign out<small>Keep a copy of the data on this device</small></span></button>
                 <button class="menu-item" onclick="syncOut(true)"><b>🧹</b><span>Sign out &amp; wipe this device<small>Best on a shared or public computer</small></span></button>
+                <button class="menu-item" onclick="syncDeleteAccount(false)"><b>🗑️</b><span>Delete account, keep data here<small>Removes cloud account; this device becomes local-only</small></span></button>
+                <button class="menu-item" onclick="syncDeleteAccount(true)"><b>💣</b><span>Delete account and wipe this device<small>Removes cloud account and clears local data</small></span></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="groupEditModal" class="modal-overlay" onclick="if(event.target===this)closeModal('groupEditModal')">
+        <div class="modal-content" style="max-width:480px;">
+            <button class="modal-close" onclick="closeModal('groupEditModal')">✕</button>
+            <h2 style="margin-bottom:1rem;">📁 Edit group</h2>
+            <label class="ge-label">Name</label>
+            <input type="text" id="geTitle" placeholder="Group name">
+            <div class="ge-two">
+                <div><label class="ge-label">Date</label><input type="date" id="geDate"></div>
+                <div><label class="ge-label">Category</label><select id="geCat"></select></div>
+            </div>
+            <label class="ge-label">Items <span class="ge-hint">tap +/− to switch income or expense</span></label>
+            <div id="geItems"></div>
+            <button type="button" class="btn-icon" style="margin:.6rem 0 .2rem;" onclick="geAdd()">＋ Add item</button>
+            <div class="ge-total">Total <strong id="geTotal">$0.00</strong></div>
+            <div class="ge-actions">
+                <button type="button" class="ge-delete" onclick="deleteGroupFromEditor()">🗑 Delete</button>
+                <button type="button" class="ge-cancel" onclick="closeModal('groupEditModal')">Cancel</button>
+                <button type="button" class="btn-add" onclick="saveGroupEditor()">Save</button>
             </div>
         </div>
     </div>
@@ -468,6 +591,7 @@
 
     <script>
         // ---------- BUDGET TRACKER CORE ----------
+        const openGroups = new Set();   // groups are closed by default; remember the ones you opened
         let appData = {
             categories: ['🍔 Food', '📅 Subscriptions', '🧾 Tax', '📦 Misc'],
             transactions: [],
@@ -477,6 +601,8 @@
             activeCalcId: 1,
             calcHistory: []
         };
+
+        var _monthFilter = 'all';   // 'all' or 'YYYY-MM' — hoisted so early renderUI() can read it
 
         const expenseForm = document.getElementById('expenseForm');
         const categorySelect = document.getElementById('categorySelect');
@@ -580,6 +706,7 @@
             appData.categories = [...new Set((appData.categories || []).map(c => String(c).trim()).filter(c => c && c.toLowerCase() !== 'none'))];
             renderCategories();
             renderCategoryManager();
+            renderMonthFilter();
             renderTransactions();
             calculateGlobalBalance();
             updateDevConsole();
@@ -1086,50 +1213,175 @@
             } });
         }
 
-        // Group sub-item handlers
-        function addSubItemToGroup(groupId) {
-            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
-            if (!group) return;
-            const nameInput = document.getElementById(`subName_${groupId}`);
-            const amountInput = document.getElementById(`subAmount_${groupId}`);
-            const name = nameInput.value.trim();
-            const amount = parseFloat(amountInput.value);
-            if (!name || isNaN(amount)) { showToast('Name and valid amount required', 'error'); return; }
-            if (!group.subItems) group.subItems = [];
-            group.subItems.push({ name, amount });
-            nameInput.value = ''; amountInput.value = '';
-            renderUI(); showToast(`Added "${name}"`, 'success');
+        // ---------- Group editor (replaces the old browser prompts) ----------
+        let geId = null, geDraft = [];
+        function openGroupEditor(id) {
+            const g = appData.transactions.find(t => t.id === id && t.isGroup);
+            if (!g) return;
+            geId = id;
+            geDraft = (g.subItems || []).map(si => ({ name: si.name, amt: String(Math.abs(si.amount)), neg: si.amount < 0 }));
+            document.getElementById('geTitle').value = g.item;
+            document.getElementById('geDate').value = g.date;
+            const sel = document.getElementById('geCat');
+            sel.innerHTML = '<option value="None">None</option>' + appData.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+            sel.value = appData.categories.includes(g.category) ? g.category : 'None';
+            renderGeItems();
+            openModal('groupEditModal');
         }
-        function editSubItem(groupId, idx) {
-            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
-            if (!group || !group.subItems[idx]) return;
-            const si = group.subItems[idx];
-            const newName = prompt('Edit sub-item name:', si.name);
-            if (newName !== null) si.name = newName.trim() || si.name;
-            const newAmount = parseFloat(prompt('Edit amount:', si.amount));
-            if (!isNaN(newAmount)) si.amount = newAmount;
-            renderUI(); showToast('Sub-item updated', 'info');
+        function renderGeItems() {
+            const box = document.getElementById('geItems');
+            box.innerHTML = geDraft.length ? '' : '<div class="empty-sub" style="padding-left:0;">No items yet.</div>';
+            geDraft.forEach((it, i) => {
+                const row = document.createElement('div'); row.className = 'ge-row';
+                row.innerHTML = `
+                    <button type="button" class="ge-sign ${it.neg ? 'neg' : 'pos'}" onclick="geToggleSign(${i})" aria-label="Toggle expense or income">${it.neg ? '−' : '+'}</button>
+                    <input type="text" placeholder="Item name" value="${escapeHtml(it.name)}" oninput="geDraft[${i}].name = this.value">
+                    <input type="number" class="ge-amt" placeholder="0.00" step="0.01" inputmode="decimal" value="${escapeHtml(it.amt)}" oninput="geDraft[${i}].amt = this.value; geTotal()">
+                    <button type="button" class="ge-del" onclick="geRemove(${i})" aria-label="Remove item">✕</button>`;
+                box.appendChild(row);
+            });
+            geTotal();
         }
-        function deleteSubItem(groupId, idx) {
-            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
-            if (group && group.subItems) {
-                group.subItems.splice(idx, 1);
-                renderUI(); showToast('Sub-item removed', 'success');
+        function geVal(it) { const n = parseFloat(it.amt); return isNaN(n) ? 0 : (it.neg ? -Math.abs(n) : Math.abs(n)); }
+        function geTotal() { const t = geDraft.reduce((s, it) => s + geVal(it), 0); const el = document.getElementById('geTotal'); el.textContent = formatMoney(t, true); el.className = t >= 0 ? 'val-positive' : 'val-negative'; }
+        function geToggleSign(i) { geDraft[i].neg = !geDraft[i].neg; renderGeItems(); }
+        function geRemove(i) { geDraft.splice(i, 1); renderGeItems(); }
+        function geAdd() { geDraft.push({ name: '', amt: '', neg: true }); renderGeItems(); const rows = document.querySelectorAll('#geItems .ge-row input[type=text]'); rows[rows.length - 1]?.focus(); }
+        function saveGroupEditor() {
+            const g = appData.transactions.find(t => t.id === geId && t.isGroup);
+            if (!g) { closeModal('groupEditModal'); return; }
+            const title = document.getElementById('geTitle').value.trim();
+            const date = document.getElementById('geDate').value;
+            if (!title) { showToast('Give the group a name', 'error'); return; }
+            if (!date) { showToast('Pick a date', 'error'); return; }
+            const items = [];
+            for (const it of geDraft) {
+                if (!it.name.trim() && it.amt.trim() === '') continue;          // skip blank rows
+                if (!it.name.trim() || isNaN(parseFloat(it.amt))) { showToast('Each item needs a name and an amount', 'error'); return; }
+                items.push({ name: it.name.trim(), amount: geVal(it) });
             }
+            g.item = title; g.date = date; g.category = document.getElementById('geCat').value; g.subItems = items;
+            closeModal('groupEditModal'); renderUI(); showToast('Group updated', 'success');
         }
-        function editGroupMeta(groupId) {
-            const group = appData.transactions.find(t => t.id === groupId && t.isGroup);
-            if (!group) return;
-            const newTitle = prompt('Edit group title:', group.item);
-            if (newTitle !== null) group.item = newTitle.trim() || group.item;
-            const newCat = prompt('Edit category:', group.category);
-            if (newCat !== null && newCat.trim()) {
-                if (!appData.categories.includes(newCat.trim())) appData.categories.push(newCat.trim());
-                group.category = newCat.trim(); renderCategories();
+        function deleteGroupFromEditor() { const id = geId; closeModal('groupEditModal'); deleteTransaction(id); }
+
+        // Compact dates, group open-state and read-only / edit mode
+        function catParts(cat) {
+            const c = (cat || '').trim();
+            if (!c || c === 'None') return { icon: '', label: '' };
+            const m = c.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);
+            return m ? { icon: m[1], label: m[2] || c } : { icon: '', label: c };
+        }
+        function cardDate(iso) {
+            const t = localISO(), y = localISO(new Date(Date.now() - 864e5));
+            return iso === t ? 'Today' : iso === y ? 'Yesterday' : shortDate(iso);
+        }
+        function shortDate(iso) {
+            if (!iso) return '';
+            const [y, m, d] = iso.split('-'), dt = new Date(y, m - 1, d);
+            return dt.toLocaleDateString('en-US', y == new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        function setGroupOpen(id, isOpen) { isOpen ? openGroups.add(id) : openGroups.delete(id); }
+        function toggleEditMode(force) {
+            const on = typeof force === 'boolean' ? force : !expenseListContainer.classList.contains('editing');
+            expenseListContainer.classList.toggle('editing', on);
+            const b = document.getElementById('editModeBtn');
+            b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Done' : '✏️ Edit';
+        }
+
+        // ---------- Smart search: names, categories, amounts and dates ("december", "dec 9", "9 dec", "12/9", "yesterday", "monday", "2026-11") ----------
+        const MONTH_NAMES = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+        const WEEKDAYS = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+        function monthIdx(w) {
+            w = w.toLowerCase().replace(/\.$/, ''); if (w === 'sept') return 8;
+            const ALIASES = { dece:'december', decem:'december', decemb:'december', decembe:'december', janu:'january', febr:'february', augu:'august', octo:'october', nove:'november', novem:'november', novemb:'november', novembe:'november', septe:'september', septem:'september', septemb:'september', septembe:'september' };
+            if (ALIASES[w]) w = ALIASES[w];
+            for (let i = 0; i < 12; i++) { const m = MONTH_NAMES[i]; if (w === m || (w.length === 3 && m.startsWith(w))) return i; }
+            // Partial month typing: "dece", "janu", "augu" etc. — require 3+ chars and prefix match
+            if (w.length >= 3) { for (let i = 0; i < 12; i++) { if (MONTH_NAMES[i].startsWith(w)) return i; } }
+            return -1;
+        }
+        function parseSearch(raw) {
+            let q = (raw || '').toLowerCase().trim();
+            const f = { dates: [], months: [], years: [], weekdays: [], words: [] };
+            const mon = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|dece|decem|decemb|decembe|janu|febr|augu|octo|nove|novem|novemb|novembe|septe|septem|septemb|septembe)';
+            // Month + day: "dec 9", "dece 9", "december 9", "dec 9 2025", "dec 9, 2025"
+            q = q.replace(new RegExp('\\b' + mon + '\\.?\\s*(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?\\b', 'g'), (_, m, d, y) => { f.dates.push({ m: monthIdx(m), d: +d, y: y ? +y : null }); return ' '; });
+            // Day + month: "9 dec", "9 december", "9 dece"
+            q = q.replace(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+' + mon + '\\.?\\b(?:,?\\s*(\\d{4}))?', 'g'), (_, d, m, y) => { f.dates.push({ m: monthIdx(m), d: +d, y: y ? +y : null }); return ' '; });
+            // ISO: "2025-12", "2025-12-9"
+            q = q.replace(/\b(\d{4})-(\d{1,2})(?:-(\d{1,2}))?\b/g, (_, y, m, d) => { f.dates.push({ m: +m - 1, d: d ? +d : null, y: +y }); return ' '; });
+            // Slash dates: "12/", "12/9", "12/9/2025", "12/9/25" (day optional so "12/" matches December)
+            q = q.replace(/\b(\d{1,2})\/(\d{1,2})?(?:\/(\d{2,4}))?\b/g, (_, m, d, y) => {
+                const mm = +m - 1;
+                if (mm < 0 || mm > 11) return _;
+                f.dates.push({ m: mm, d: d ? +d : null, y: y ? (y.length === 2 ? 2000 + +y : +y) : null });
+                return ' ';
+            });
+            // Dash dates: "12-9", "12-9-2025"
+            q = q.replace(/\b(\d{1,2})-(\d{1,2})(?:-(\d{2,4}))?\b/g, (_, m, d, y) => {
+                const mm = +m - 1;
+                if (mm < 0 || mm > 11) return _;
+                f.dates.push({ m: mm, d: +d, y: y ? (y.length === 2 ? 2000 + +y : +y) : null });
+                return ' ';
+            });
+            for (let tok of q.split(/\s+/)) {
+                tok = tok.replace(/^[$,.]+|[,.]+$/g, ''); if (!tok) continue;
+                if (tok === 'today' || tok === 'yesterday') { const d = new Date(Date.now() - (tok === 'yesterday' ? 864e5 : 0)); f.dates.push({ m: d.getMonth(), d: d.getDate(), y: d.getFullYear() }); }
+                else if (WEEKDAYS.includes(tok)) f.weekdays.push(WEEKDAYS.indexOf(tok));
+                else if (monthIdx(tok) >= 0) f.months.push({ m: monthIdx(tok), text: tok });
+                else if (/^\d{4}$/.test(tok)) f.years.push({ y: +tok, text: tok });
+                else f.words.push(tok.replace(/,/g, ''));
             }
-            const newDate = prompt('Edit date (YYYY-MM-DD):', group.date);
-            if (newDate && /^\d{4}-\d{2}-\d{2}$/.test(newDate)) group.date = newDate;
-            renderUI(); showToast('Group updated', 'success');
+            return f;
+        }
+        function searchHay(t) {
+            const amts = t.isGroup ? [computeGroupTotal(t), ...(t.subItems || []).map(si => si.amount)] : [t.amount];
+            return [t.item, t.category, ...(t.subItems || []).map(si => si.name), ...amts.map(a => Math.abs(a).toFixed(2))].join(' ').toLowerCase();
+        }
+        function matchesSearch(t, f) {
+            const [Y, M, D] = (t.date || '').split('-').map(Number), hay = searchHay(t);
+            if (f.dates.length && !f.dates.some(d => d.m === M - 1 && (d.d == null || d.d === D) && (d.y == null || d.y === Y))) return false;
+            if (f.weekdays.length && !f.weekdays.includes(new Date(Y, M - 1, D).getDay())) return false;
+            if (!f.months.every(x => x.m === M - 1 || hay.includes(x.text))) return false;
+            if (!f.years.every(x => x.y === Y || hay.includes(x.text))) return false;
+            return f.words.every(w => hay.includes(w));
+        }
+
+        // Month navigator state
+        // (declared with var + hoisted so renderUI() at startup can read it)
+        function monthKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+        function monthLabelOf(key) {
+            if (key === 'all') return 'All';
+            const [y, m] = key.split('-');
+            return new Date(y, +m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        }
+        function renderMonthFilter() {
+            const label = document.getElementById('monthLabel');
+            if (label) label.textContent = monthLabelOf(_monthFilter);
+            const nav = document.getElementById('monthNav');
+            if (nav) nav.classList.toggle('showing-all', _monthFilter === 'all');
+            const allBtn = nav && nav.querySelector('.mn-all');
+            if (allBtn) allBtn.classList.toggle('active', _monthFilter === 'all');
+        }
+        function shiftMonth(delta) {
+            if (_monthFilter === 'all') {
+                // First press jumps to the most recent month that has transactions (or this month)
+                const keys = [...new Set((appData.transactions || []).map(t => (t.date || '').slice(0, 7)).filter(Boolean))].sort();
+                const target = keys.length ? keys[keys.length - 1] : monthKey();
+                _monthFilter = target;
+            } else {
+                const [y, m] = _monthFilter.split('-').map(Number);
+                const d = new Date(y, m - 1 + delta, 1);
+                _monthFilter = monthKey(d);
+            }
+            renderMonthFilter();
+            renderTransactions();
+        }
+        function setMonthFilter(key) {
+            _monthFilter = key;
+            renderMonthFilter();
+            renderTransactions();
         }
 
         // Flat list rendering
@@ -1137,13 +1389,19 @@
             const sortMode = document.getElementById('sortMode').value;
             let items = [...appData.transactions];
             const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-            if (q) items = items.filter(t => (t.item || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q) || (t.subItems || []).some(si => (si.name || '').toLowerCase().includes(q)));
+            if (q) { const f = parseSearch(q); items = items.filter(t => matchesSearch(t, f)); }
+            if (_monthFilter !== 'all') items = items.filter(t => (t.date || '').slice(0, 7) === _monthFilter);
             if (sortMode === 'date') items.sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
             else items.sort((a,b) => a.category.localeCompare(b.category) || new Date(b.date) - new Date(a.date));
 
             expenseListContainer.innerHTML = '';
+            const info = document.getElementById('searchInfo');
+            if (q && items.length) {
+                const net = items.reduce((sum, t) => sum + (t.isGroup ? computeGroupTotal(t) : t.amount), 0);
+                info.innerHTML = `${items.length} result${items.length === 1 ? '' : 's'} · Net <strong class="${net >= 0 ? 'val-positive' : 'val-negative'}">${formatMoney(net, true)}</strong>`;
+            } else info.textContent = '';
             if (items.length === 0) {
-                expenseListContainer.innerHTML = '<div class="card" style="text-align:center;">✨ No transactions yet.</div>';
+                expenseListContainer.innerHTML = `<div class="card" style="text-align:center;">${q ? '🔍 No matches. Try a name, month or date like "dec 9".' : '✨ No transactions yet.'}</div>`;
                 return;
             }
             expenseListContainer.classList.toggle('by-date', sortMode === 'date');
@@ -1151,75 +1409,71 @@
             let lastKey = null;
             for (let item of items) {
                 const key = sortMode === 'date' ? item.date : (item.category || 'None');
-                if (key !== lastKey) {
+                if (key !== lastKey && sortMode !== 'date') {
                     lastKey = key;
                     const h = document.createElement('div'); h.className = 'date-head';
                     h.textContent = sortMode === 'date' ? dayLabel(key) : key;
                     expenseListContainer.appendChild(h);
                 }
+                const cp = catParts(item.category);
+                const pill = cp.label ? `<span class="tx-pill">${escapeHtml(cp.label)}</span>` : '';
                 if (item.isGroup) {
                     const groupTotal = computeGroupTotal(item);
                     const totalClass = groupTotal >= 0 ? 'val-positive' : 'val-negative';
+                    const n = (item.subItems || []).length;
                     const groupDiv = document.createElement('div');
                     groupDiv.className = 'group-wrapper';
                     groupDiv.innerHTML = `
-                        <details class="group-details" open>
-                            <summary>
-                                <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-                                    <div class="group-header-left">
-                                        <span class="group-title">📁 ${escapeHtml(item.item)}</span>
-                                        <span class="group-cat">${escapeHtml(item.category || 'None')}</span>
-                                        <span class="group-date">📅 ${formatDate(item.date)}</span>
+                        <details class="group-details" ${openGroups.has(item.id) ? 'open' : ''} ontoggle="setGroupOpen(${item.id}, this.open)">
+                            <summary class="tx-summary">
+                                <div class="tx-main">
+                                    <div class="tx-tile grp">${cp.icon || '📁'}</div>
+                                    <div class="tx-info">
+                                        <div class="tx-name">${escapeHtml(item.item)}</div>
+                                        <div class="tx-sub">${pill}<span class="tx-count">${n} item${n === 1 ? '' : 's'}</span></div>
                                     </div>
-                                    <div style="display:flex; align-items:center; gap:0.5rem;">
-                                        <span class="group-total ${totalClass}">${formatMoney(groupTotal, true)}</span>
-                                        <div class="group-actions">
-                                            <button onclick="editGroupMeta(${item.id})">✎</button>
-                                            <button onclick="deleteTransaction(${item.id}, this)">🗑</button>
-                                        </div>
+                                    <div class="tx-right">
+                                        <div class="tx-amt ${totalClass}">${formatMoney(groupTotal, true)}</div>
+                                        <div class="tx-date">${cardDate(item.date)}</div>
                                     </div>
+                                    <span class="chev">▸</span>
+                                </div>
+                                <div class="tx-actions">
+                                    <button type="button" onclick="event.preventDefault();openGroupEditor(${item.id})">✎ Edit</button>
+                                    <button type="button" class="del" onclick="event.preventDefault();deleteTransaction(${item.id}, this)">🗑 Delete</button>
                                 </div>
                             </summary>
                             <div class="item-list">
-                                ${item.subItems && item.subItems.length ? item.subItems.map((si, idx) => `
+                                ${n ? item.subItems.map(si => `
                                     <div class="subitem-row">
                                         <span class="subitem-name">${escapeHtml(si.name)}</span>
-                                        <div style="display:flex; gap:1rem; align-items:center;">
-                                            <span class="subitem-amount ${si.amount >= 0 ? 'val-positive' : 'val-negative'}">${formatMoney(si.amount, true)}</span>
-                                            <div class="subitem-actions">
-                                                <button onclick="editSubItem(${item.id}, ${idx})">✎</button>
-                                                <button onclick="deleteSubItem(${item.id}, ${idx})">✕</button>
-                                            </div>
-                                        </div>
+                                        <span class="subitem-amount ${si.amount >= 0 ? 'val-positive' : 'val-negative'}">${formatMoney(si.amount, true)}</span>
                                     </div>
-                                `).join('') : '<div style="color:var(--text-muted);">No sub‑items yet.</div>'}
-                                <div class="add-subitem">
-                                    <input type="text" id="subName_${item.id}" placeholder="Item name">
-                                    <input type="number" id="subAmount_${item.id}" placeholder="Amount" step="0.01">
-                                    <button onclick="addSubItemToGroup(${item.id})">+ Add</button>
-                                </div>
+                                `).join('') : '<div class="empty-sub">No items yet. Turn on Edit and tap ✎ Edit to add some.</div>'}
                             </div>
                         </details>
                     `;
                     expenseListContainer.appendChild(groupDiv);
                 } else {
-                    const amountClass = item.amount >= 0 ? 'val-positive' : 'val-negative';
+                    const income = item.amount >= 0;
+                    const amountClass = income ? 'val-positive' : 'val-negative';
                     const singleDiv = document.createElement('div');
                     singleDiv.className = 'single-transaction';
                     singleDiv.innerHTML = `
-                        <div class="single-info">
-                            <div class="single-title">
-                                <span>${escapeHtml(item.item)}</span>
-                                <span class="single-badge">${escapeHtml(item.category || 'None')}</span>
+                        <div class="tx-main">
+                            <div class="tx-tile ${income ? 'inc' : 'exp'}">${cp.icon || (income ? '⬆️' : '⬇️')}</div>
+                            <div class="tx-info">
+                                <div class="tx-name">${escapeHtml(item.item)}</div>
+                                <div class="tx-sub">${pill}</div>
                             </div>
-                            <div class="single-date">📅 ${formatDate(item.date)}</div>
+                            <div class="tx-right">
+                                <div class="tx-amt ${amountClass}">${formatMoney(item.amount, true)}</div>
+                                <div class="tx-date">${cardDate(item.date)}</div>
+                            </div>
                         </div>
-                        <div style="display:flex; align-items:center; gap:0.6rem;">
-                            <span class="single-amount ${amountClass}">${formatMoney(item.amount, true)}</span>
-                            <div class="item-actions">
-                                <button class="action-icon" onclick="editTransaction(${item.id})">✎</button>
-                                <button class="action-icon" onclick="deleteTransaction(${item.id}, this)">✕</button>
-                            </div>
+                        <div class="tx-actions">
+                            <button type="button" onclick="editTransaction(${item.id})">✎ Edit</button>
+                            <button type="button" class="del" onclick="deleteTransaction(${item.id}, this)">🗑 Delete</button>
                         </div>
                     `;
                     expenseListContainer.appendChild(singleDiv);
@@ -1528,6 +1782,17 @@
             $id('authGo').textContent = up ? 'Create account' : 'Sign in';
             $id('syncPass').autocomplete = up ? 'new-password' : 'current-password';
         }
+        let _lastSyncAt = 0;
+        function updateSyncMeta(d) {
+            if (d && d.lastSync) _lastSyncAt = d.lastSync;
+            const el = $id('syncMeta'); if (!el) return;
+            if (!_lastSyncAt) { el.textContent = ''; return; }
+            const sec = Math.floor((Date.now() - _lastSyncAt) / 1000);
+            const rel = sec < 60 ? 'just now' : sec < 3600 ? `${Math.floor(sec / 60)} min ago` : sec < 86400 ? `${Math.floor(sec / 3600)} h ago` : `${Math.floor(sec / 86400)} d ago`;
+            el.textContent = `Last synced ${rel}`;
+        }
+        setInterval(() => updateSyncMeta(), 30000);
+
         function _syncUI(d) {
             const s = d.status, email = d.email || '';
             const label = { off:'Local only', locked:'Locked', syncing:'Syncing…', synced:'Synced', error: d.msg || 'Sync error' }[s] || s;
@@ -1542,7 +1807,30 @@
             $id('authTitle').textContent = signedIn ? 'Your account' : 'Budget Tracker';
             $id('authSub').textContent = signedIn ? 'End-to-end encrypted sync' : 'Your data stays on this device unless you sign in.';
             $id('doneEmail').firstChild.textContent = email || 'Signed in'; $id('doneStatus').textContent = label;
+            updateSyncMeta(d);
             if (d.msg && s === 'locked') showToast(d.msg, 'error');
+        }
+
+        function showSyncConflicts() {
+            const c = (window.budgetSync && budgetSync.getLastMerge && budgetSync.getLastMerge()) || null;
+            if (!c) { showToast('No merge changes on this device yet', 'info'); return; }
+            const lines = [`Added: ${c.added || 0}`, `Updated: ${c.updated || 0}`, `Removed: ${c.removed || 0}`];
+            if (c.names && c.names.length) lines.push('', ...c.names.slice(0, 10).map(n => '• ' + n));
+            alert('Last sync merge:\n\n' + lines.join('\n'));
+        }
+
+        async function syncDeleteAccount(wipe) {
+            const msg = wipe
+                ? 'Delete your account AND all local data on this device? This cannot be undone.'
+                : 'Delete your account? Your data will stay on this device as local-only (no cloud copy). This cannot be undone.';
+            if (!confirm(msg)) return;
+            try {
+                await _loadSync();
+                if (!window.budgetSync) throw new Error('Sync module failed to load — check the console');
+                await budgetSync.deleteAccount(wipe);
+                closeModal('syncModal');
+                showToast(wipe ? 'Account deleted, device wiped' : 'Account deleted, staying local', 'success');
+            } catch (e) { showToast(e.message || 'Delete failed', 'error'); }
         }
         window.addEventListener('budget-sync-status', e => _syncUI(e.detail));
         async function syncLogin() {
@@ -1552,6 +1840,7 @@
             if (up && pw.length < 8) { showToast('Use at least 8 characters', 'warning'); return; }
             try {
                 $id('authGo').disabled = true; await _loadSync();
+                if (!window.budgetSync) throw new Error('Sync module failed to load — check the console');
                 await budgetSync.signIn(email, pw, up);
                 $id('syncPass').value = $id('syncPass2').value = '';
                 $id('keyIntro').textContent = up ? 'Create an encryption passphrase for your data.' : 'Enter your encryption passphrase to unlock your data.';
@@ -1560,19 +1849,44 @@
         }
         async function syncForgot() {
             const email = $id('syncEmail').value.trim(); if (!email) { showToast('Enter your email first', 'warning'); return; }
-            try { await _loadSync(); await budgetSync.resetPassword(email); showToast('If that account exists, a reset email was sent', 'success'); }
+            try {
+                await _loadSync();
+                if (!window.budgetSync) throw new Error('Sync module failed to load — check the console');
+                await budgetSync.resetPassword(email);
+                showToast('If that account exists, a reset email was sent', 'success');
+            }
             catch (e) { showToast(e.message, 'error'); }
         }
         async function syncUnlock() {
-            try { await budgetSync.unlock($id('syncPhrase').value); $id('syncPhrase').value = ''; closeModal('syncModal'); showToast('Signed in. Sync is on', 'success'); }
+            try {
+                await _loadSync();
+                if (!window.budgetSync) throw new Error('Sync module failed to load — check the console');
+                await budgetSync.unlock($id('syncPhrase').value);
+                $id('syncPhrase').value = '';
+                closeModal('syncModal');
+                showToast('Signed in. Sync is on', 'success');
+            }
             catch (e) { showToast(e.message || 'Unlock failed', 'error'); }
         }
         async function syncOut(wipe) {
             if (wipe && !confirm('Sign out and DELETE the budget data stored on this device? It stays safe in your account.')) return;
-            await budgetSync.signOut(wipe); closeModal('syncModal'); showToast(wipe ? 'Signed out, device wiped' : 'Signed out', 'info');
+            try {
+                await _loadSync();
+                if (!window.budgetSync) throw new Error('Sync module failed to load — check the console');
+                await budgetSync.signOut(wipe);
+                closeModal('syncModal');
+                showToast(wipe ? 'Signed out, device wiped' : 'Signed out', 'info');
+            } catch (e) { showToast(e.message || 'Sign-out failed', 'error'); }
         }
         // Stay 100% local (no Google requests) unless a sync session already exists on this device
-        try { if (JSON.parse(localStorage.getItem('budgetSyncState') || '{}').email) _loadSync(); } catch (e) {}
+        try {
+            if (JSON.parse(localStorage.getItem('budgetSyncState') || '{}').email) {
+                _loadSync().catch(err => {
+                    console.warn('Sync module failed to load:', err);
+                    showToast('Sync unavailable: ' + (err.message || 'load error'), 'error');
+                });
+            }
+        } catch (e) { console.warn('Sync state parse failed:', e); }
     </script>
 </body>
 </html>
